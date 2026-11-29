@@ -25,6 +25,15 @@ jobs:
           npx cap init "Перекуп" com.perekup.game --web-dir=www
           npx cap add android
           npx cap sync android
+          printf "\nconfigurations.all {\n  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'\n  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'\n}\n" >> android/app/build.gradle
+          if [ -f icon.png ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+              f=android/app/src/main/res/mipmap-${d%%:*}
+              convert icon.png -resize ${d##*:}x${d##*:} $f/ic_launcher.png
+              cp $f/ic_launcher.png $f/ic_launcher_round.png
+            done
+          fi
       - name: Build
         run: |
           cd android
