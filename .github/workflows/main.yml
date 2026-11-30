@@ -27,6 +27,7 @@ jobs:
           npx cap sync android
           printf "\nconfigurations.all {\n  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'\n  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'\n}\n" >> android/app/build.gradle
           if [ -f icon.png ]; then
+            command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
             rm -rf android/app/src/main/res/mipmap-anydpi-v26
             for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
               f=android/app/src/main/res/mipmap-${d%%:*}
