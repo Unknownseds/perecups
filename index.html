@@ -350,7 +350,7 @@ canvas.sig{width:100%;height:150px;background:#fbf8ee;border-radius:16px;touch-a
 .dsrow{display:flex;gap:10px;align-items:center;margin:8px 0;animation:dsIn .45s ease both}@keyframes dsIn{from{transform:translateX(-14px);opacity:0}to{transform:none;opacity:1}}.dse{font-size:22px;width:30px;text-align:center}.dsmid{flex:1;min-width:0}.dbar{height:7px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:3px}.dbar u{display:block;height:100%;border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}.dbar u.g{background:#35b36b}.dbar u.r{background:#e5584f}
 .dsfoot{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:12px;animation:dsIn .5s ease 1.6s both}
 .dsep{text-align:center;margin:10px 0 4px}.dsep span{font-size:11.5px;color:var(--mut);background:#0000000d;padding:3px 10px;border-radius:10px}.b.sys.ok{background:#dff5e6;color:#1f7a3f}.b.sys.bad{background:#fde5e7;color:#b3263a}
-.b.offer{min-width:62%;padding:10px 14px}.b.offer .olab{font-size:11.5px;opacity:.75;font-weight:600}.b.offer .oprice{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:1px 0}.b.offer .osub{font-size:12px;opacity:.8}.b.offer.them{border-left:4px solid #f08c00}.b.offer.me{background:#0a7cff}
+.b.offer{min-width:50%;padding:8px 12px}.b.offer .olab{font-size:11px;opacity:.75;font-weight:600}.b.offer .oprice{font-size:17px;font-weight:600;letter-spacing:0;margin:1px 0}.b.offer .osub{font-size:12px;opacity:.8}.b.offer.them{border-left:4px solid #f08c00}.b.offer.me{background:#0a7cff}
 .oacts{display:flex;gap:8px;margin:2px 0 6px}.oacts .btn{flex:1;margin:0;padding:11px 8px;font-size:14px}.oacts .btn.go{flex:1.4}
 .crow{display:flex;gap:11px;background:#fff;border-radius:18px;padding:11px;margin-bottom:9px;box-shadow:0 2px 10px #14172a0d}.crow.new{box-shadow:inset 0 0 0 2px var(--pri)}.crow.off{opacity:.6}.crow .grow{min-width:0}.crow .thumb{position:relative;flex:none;width:70px;height:70px}.crow .thumb .pic{width:70px;height:70px;border-radius:14px;object-fit:cover}.crow .thumb .av{position:absolute;right:-4px;bottom:-4px;box-shadow:0 0 0 2px #fff}.cfoot{margin-top:5px;align-items:center}.cb{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:9px;background:var(--soft);color:var(--mut)}.cb.green{background:#e1f7ec;color:#08804f}.cb.red{background:#ffe8eb;color:var(--bad)}.cb.vio{background:#eeeaff;color:var(--vio)}.cb.orange{background:#fff2dc;color:#a35f00}.crow em.dot{display:inline-grid;margin-left:6px;vertical-align:middle}
 .pbox{display:flex;justify-content:space-between;align-items:center;border-radius:15px;padding:10px 13px;margin:10px 0 4px}.pbox small{display:block;font-weight:600;opacity:.8}.pbox b{font-size:23px}.pbox span{font-weight:800}.pbox.plus{background:#e1f7ec;color:#076a42}.pbox.minus{background:#ffe8eb;color:#a81c31}
@@ -573,6 +573,155 @@ canvas.sig{width:100%;height:150px;background:#fbf8ee;border-radius:16px;touch-a
 .clip1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sbadge{align-self:center;min-width:20px;height:20px;border-radius:10px;background:var(--bad,#e5384f);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
 .smsth{display:flex;flex-direction:column;height:100%}.smsth .msgs{flex:1;overflow-y:auto;padding:10px 4px}.smsth .compose{padding:8px 4px 4px}
 .smsch .chip{font-size:14px;padding:10px 14px}
+
+/* ===== ПОЛИРОВКА ИНТЕРФЕЙСА ===== */
+:root{--bg:#eff1f7;--sh1:0 1px 2px #14172a10,0 6px 18px #14172a0d;--sh2:0 2px 4px #14172a12,0 14px 34px #14172a1a;--r:20px;--grad:linear-gradient(135deg,#1a8cff,#0a63f0);--gradv:linear-gradient(135deg,#7a5cff,#4a2fe0);--gradg:linear-gradient(135deg,#19c37d,#0b9a60)}
+*{-webkit-tap-highlight-color:transparent}
+body,button,input,textarea{font-feature-settings:"tnum" 1,"ss01" 1}
+h1,h2,h3{letter-spacing:-.02em}
+.price,.bal,.pill.money,.btn,.rubs{font-variant-numeric:tabular-nums}
+.main:not(.s-home):not(.flush):not(.reg){background:var(--bg)}
+.main.tabin>*{animation:polIn .28s cubic-bezier(.2,.8,.2,1) both}
+.main.tabin>*:nth-child(2){animation-delay:.03s}.main.tabin>*:nth-child(3){animation-delay:.06s}.main.tabin>*:nth-child(4){animation-delay:.09s}.main.tabin>*:nth-child(n+5){animation-delay:.12s}
+@keyframes polIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{border-radius:var(--r);box-shadow:var(--sh1);border:1px solid #ffffffcc;transition:transform .15s,box-shadow .2s}
+button.card:active,a.card:active,.card[data-a]:active{transform:scale(.985);box-shadow:var(--sh1)}
+.card h3{font-size:16px}
+.card .card,.sheet .card{border:0}
+.btn{border-radius:15px;font-weight:700;letter-spacing:-.01em;min-height:48px;transition:transform .12s,filter .15s,box-shadow .2s;box-shadow:0 1px 2px #0000000d}
+.btn:active{transform:scale(.97);filter:brightness(.95)}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 6px 16px #0a63f04d,inset 0 1px 0 #ffffff40}
+.btn.vio{background:var(--gradv);color:#fff;box-shadow:0 6px 16px #4a2fe044,inset 0 1px 0 #ffffff40}
+.btn.go{background:var(--gradg);color:#fff;box-shadow:0 6px 16px #0b9a6044,inset 0 1px 0 #ffffff40}
+.btn.line{background:#fff;box-shadow:inset 0 0 0 1.5px #dde1ec,0 1px 2px #0000000a}
+.btn.soft{background:#e3efff;color:#075bd0}
+.btn.red{background:#ffe5e9;color:#c01d37}
+.btn:disabled,.btn[disabled]{opacity:.45;box-shadow:none;filter:grayscale(.3)}
+.btn.sm{min-height:38px;border-radius:12px}
+.btn.big{border-radius:20px;min-height:58px}
+.chip{box-shadow:inset 0 0 0 1.5px #e0e4ee,0 1px 2px #0000000a;transition:transform .12s,background .2s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:linear-gradient(135deg,#232744,#14172a);box-shadow:0 4px 12px #14172a40}
+.seg{background:#e2e6f0;border-radius:16px;box-shadow:inset 0 1px 3px #14172a14}
+.seg button{transition:all .2s;border-radius:12px}
+.seg button.on{box-shadow:0 2px 8px #14172a24,0 0 0 .5px #14172a10}
+.ahead{margin-bottom:14px}
+.ahead h2{font-size:22px;line-height:1.1}
+.icb{background:#fff;box-shadow:var(--sh1);border-radius:14px;transition:transform .12s}
+.icb:active{transform:scale(.92)}
+header,.hdr{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill.money{background:linear-gradient(135deg,#232744,#14172a);box-shadow:0 4px 12px #14172a33}
+.search{background:#fff;box-shadow:var(--sh1);border-radius:16px}
+.search input{font-size:15px}
+.ad{transition:transform .18s}
+.ad:active{transform:scale(.97)}
+.ad .ph,.ad>div:first-child{border-radius:18px}
+.ad .price{font-weight:800}
+.empty{border:2px dashed #d5dae8;border-radius:24px;margin:10px 0;background:#ffffff80;padding:44px 24px}
+.empty svg,.empty .ic{width:46px;height:46px;padding:12px;box-sizing:content-box;border-radius:50%;background:#e6eaf4;color:#8a92aa}
+.sheet{border-radius:30px 30px 0 0;box-shadow:0 -10px 40px #0a0c1c33;animation:polUp .26s cubic-bezier(.2,.9,.25,1)}
+.sheet:not(.center)::before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:#d3d7e3;margin:-8px auto 12px}
+.overlay{background:#0a0c1c8c;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+@keyframes polUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.toast{border-radius:22px;box-shadow:0 12px 34px #0a0c1c40,0 0 0 1px #14172a0f;backdrop-filter:blur(16px)}
+.note{border-radius:15px;font-size:13.5px;line-height:1.4}
+.tag{border-radius:8px;font-weight:700}
+.them,.me{border-radius:19px;padding:9px 13px;box-shadow:0 1px 2px #14172a0f;line-height:1.38}
+.me{background:linear-gradient(135deg,#1a8cff,#0a63f0);color:#fff}
+.them{background:#fff}
+input,textarea{border-radius:14px}
+input:focus,textarea:focus{outline:0;box-shadow:0 0 0 3px #0a7cff33}
+.widget{border-radius:24px;box-shadow:0 8px 24px #0000001f,inset 0 1px 0 #ffffff30}
+.apps i{border-radius:17px;box-shadow:0 8px 18px #0005,inset 0 1px 0 #fff6,inset 0 -6px 12px #0000001f}
+.apps button{transition:transform .15s}
+.apps button:active{transform:scale(.9)}
+.bcard{border-radius:24px;box-shadow:0 14px 34px #4a2fe055}
+.bar{border-radius:99px;overflow:hidden}
+.bar>i,.bar>b,.bar>span{border-radius:99px}
+.row.between{align-items:center}
+hr,.sep{border:0;height:1px;background:linear-gradient(90deg,transparent,#d9dde9,transparent)}
+::selection{background:#0a7cff40}
+</style>
+<style>
+/* выбор персонажа */
+.charbox{background:#f6f7fb;border-radius:18px;padding:12px;margin-top:8px}
+.charview{display:grid;place-items:center;margin-bottom:6px}.charview .av{margin:0 auto}
+.chrow{margin-top:10px}.chrow label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:5px}
+.chrow .chips{padding-bottom:0}.chrow .chip{padding:7px 12px;font-size:13px}
+.chsw{display:flex;gap:9px;flex-wrap:wrap}.chsw button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px #0000001f}.chsw button.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+/* барахолка как DNS */
+:root{--dn:#fd8e24;--dn2:#e9780c;--dnd:#2b2b2e}
+.dnhdr{background:#fff;margin:0 -12px;padding:8px 12px 12px;border-bottom:1px solid #e6e8ef}
+.dntop{display:flex;align-items:center;gap:8px}
+.dnlogo{background:var(--dn);color:#fff;border-radius:10px;padding:6px 12px;font-size:19px;font-weight:900;letter-spacing:-.5px;text-transform:lowercase}
+.dnicon{display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;background:#f1f2f5;font-size:12.5px;font-weight:700;max-width:150px}.dnicon span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dnicon.prof .av{width:22px;height:22px;border:0}
+.dnsearch{display:flex;margin-top:10px;border:2px solid var(--dn);border-radius:12px;overflow:hidden;background:#fff}
+.dnfield{flex:1;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--mut);min-width:0}.dnfield input{border:0;outline:0;background:none;width:100%;padding:11px 0;font-size:15px}
+.dnfind{background:var(--dn);color:#fff;font-weight:800;padding:0 16px;display:grid;place-items:center;font-size:14px}
+.dnsec{font-size:20px;font-weight:800;margin:16px 2px 8px;color:var(--dnd)}
+.dncats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dncats button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 4px;background:#fff;border-radius:12px;font-size:12.5px;font-weight:700;color:var(--dnd);box-shadow:inset 0 0 0 1px #e6e8ef;min-height:82px}
+.dncats i{color:var(--dn);height:28px;display:grid;place-items:center}.dncats .on{background:var(--dn);color:#fff;box-shadow:none}.dncats .on i{color:#fff}
+.dnfilters{background:#fff;border-radius:14px;padding:10px 12px 4px;margin-top:12px}
+.dnflab{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:2px 0 6px}
+.dnfilters .chip.on{background:var(--dn);color:#fff;box-shadow:none}
+.dncount{font-size:13.5px;color:var(--mut);margin:14px 2px 8px}.dncount b{color:var(--dnd)}
+.dnlist{display:flex;flex-direction:column;gap:10px}
+.dn{display:flex;gap:12px;background:#fff;border-radius:14px;padding:10px;cursor:pointer;box-shadow:0 1px 3px #14172a14;content-visibility:auto;contain-intrinsic-size:100% 190px}.dn.off{opacity:.45}
+.dnph{position:relative;flex:none;width:112px;height:112px;border-radius:10px;overflow:hidden;background:#f3f4f7;align-self:flex-start}.dnph .pic{width:100%;height:100%;object-fit:cover}
+.dntag{position:absolute;left:0;top:6px;font-size:10.5px;font-weight:800;color:#fff;padding:2px 7px;border-radius:0 6px 6px 0;background:#2e9e5b}.dntag.hot{background:#e5384f}
+.dnbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.dnhead{display:flex;gap:6px;align-items:flex-start}.dntitle{flex:1;font-size:14.5px;font-weight:700;line-height:1.25;color:var(--dnd);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dnhead .heart{position:static;flex:none;width:30px;height:30px;background:#f1f2f5;box-shadow:none}
+.dnspec{font-size:12px;color:var(--mut);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dnmeta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}.dnrate{color:var(--dn);white-space:nowrap}.dnrate b{color:var(--dnd)}
+.dnwho{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);min-width:0}.dnwho .av{width:20px;height:20px;border:0}.dnwho span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dnbuy{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
+.dnprice{font-size:20px;font-weight:900;color:var(--dnd);letter-spacing:-.5px;white-space:nowrap}.dnbuy small{color:var(--mut);font-size:11px}
+.dnbtn{background:var(--dn);color:#fff;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:10px;white-space:nowrap}
+</style>
+
+<style>
+.hlist{max-height:300px;overflow:auto;border-radius:12px;background:#f6f7fb;padding:4px 10px}
+.hrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e6e8ef;font-size:13.5px}.hrow:last-child{border:0}.hrow.cur{background:#fff3e2;margin:0 -10px;padding:9px 10px}
+.hcol{text-align:right;min-width:84px}.hcol small{display:block;color:var(--mut);font-size:10.5px}.hcol b{font-size:13px}
+</style>
+<style>
+/* яркие иконки */
+.pg .grid i,.dock i,.ghost i,.apps i{filter:saturate(1.25) brightness(1.06)!important;box-shadow:0 8px 16px #00000040,inset 0 2px 0 #ffffff80,inset 0 -8px 14px #0000002e!important;border-radius:20px!important;position:relative;overflow:visible}
+.pg .grid i::after,.dock i::after,.apps i::after{content:'';position:absolute;left:7%;right:7%;top:4%;height:42%;border-radius:18px 18px 40% 40%;background:linear-gradient(#ffffff59,#ffffff00);pointer-events:none}
+.pg .grid i svg,.dock i svg,.apps i svg{width:60%!important;height:60%!important;stroke-width:2.2!important;opacity:1!important;color:#fff;filter:drop-shadow(0 2px 2px #0004)}
+.pg .grid button,.ghost,.apps button{font-weight:700!important}
+.pg .grid button span,.apps button span,.ghost span,.dock button span{color:#fff!important;font-weight:700!important;text-shadow:0 1px 3px #000a,0 0 8px #0006!important;letter-spacing:.1px}
+.dock{background:#ffffff59!important}
+.pg .grid i,.ghost i,.apps i{width:78px!important;height:78px!important}
+.dock i{width:74px!important;height:74px!important}
+.dock button{min-width:74px!important}
+.pg .grid{gap:24px 4px!important}
+.pg .grid button,.ghost,.apps button{font-size:13px!important}.dock button span{font-size:12.5px!important;max-width:80px!important}
+@media (max-width:380px){.pg .grid i,.ghost i,.apps i{width:66px!important;height:66px!important}.dock i{width:64px!important;height:64px!important}.dock button{min-width:64px!important}}
+.hstars{background:#f6f7fb;border-radius:14px;padding:10px;margin:8px 0}.hstars .chips{padding-bottom:6px;flex-wrap:wrap;overflow:visible}.hstars .chip{padding:8px 11px}
+.hstars .chip.on{background:#f59e0b;color:#fff;box-shadow:none}
+.hinfo{font-size:12.5px;color:var(--mut);line-height:1.4}.hinfo b{color:var(--ink)}
+</style>
+<style>
+/* страница объявления в стиле каталога */
+.adpage{background:#f2f3f7}
+.adpage section{border-radius:14px!important;margin:8px 10px!important}
+.adpage .price.xl{font-size:32px;font-weight:900;color:#2b2b2e;letter-spacing:-1px}
+.adpage h1{font-size:19px;font-weight:800;color:#2b2b2e;line-height:1.25}
+.adpage section h3{font-size:18px;font-weight:800;color:#2b2b2e}
+.adpage .btn.pri{background:#fd8e24!important;color:#fff!important;box-shadow:none!important;border-radius:12px;font-weight:800;min-height:48px}
+.adpage .btn.soft{background:#fff1e1;color:#e9780c}
+.adpage .kv{border-bottom:1px dotted #cfd3dd;padding:9px 0}.adpage .kv:last-child{border:0}.adpage .kv span{color:#767d92}
+.dnstock{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut);margin-bottom:6px}.dnok{color:#2e9e5b;font-weight:800}
+.adpage .thumbs button{border-radius:10px}
+</style>
+<style>
+.casres{background:#f6f7fb;border-radius:14px;padding:12px;margin-top:8px;text-align:center}.casres.w{background:#e6f8ee}.casres.l{background:#fdeaed}
+.casvis{font-size:38px;font-weight:900;letter-spacing:2px;margin-bottom:4px}.casres small{display:block;color:var(--mut);margin-top:2px}
+.callscr .cs-mid{overflow-y:auto;justify-content:flex-start}.callscr:has(.note){padding-top:26px;padding-bottom:20px}.callscr:has(.note) .calllog{max-height:20vh}.callscr:has(.note) .cs-btn{width:58px;height:58px}.callscr:has(.note) .cs-av{margin:6px 0 4px}.callscr:has(.note) .cs-av .av{transform:scale(.75)}.callscr:has(.note) .cs-top h2{font-size:22px}.callscr:has(.note) .cs-bot{margin-top:8px}
 </style>
 </head>
 <body>
@@ -667,8 +816,10 @@ function genListing(opts={}){
  const city=opts.city||S.city, seller=genSeller(pk), norm=it.p*cond.f, claimed=norm*modelK(it.n)*mk(it.c)*cityK(city);
  let defect=null; if(pk!=='scam'&&rnd()<(pk==='greedy'||pk==='urgent'?.5:.38)) defect=pick(DEFECTS[it.c]);
  let ask,floor;
- if(pk==='scam'){ask=roundP(claimed*ri(52,66)/100);floor=roundP(ask*.9)}
- else{ask=roundP(claimed*(1+P.markup[0]+rnd()*(P.markup[1]-P.markup[0])));floor=roundP(Math.min(claimed*(P.floor[0]+.012+rnd()*(P.floor[1]-P.floor[0])),ask*.9))}
+ if(pk==='scam'){ask=roundP(claimed*ri(77,91)/100);floor=roundP(ask*.9)}
+ else{const UP={friendly:.25,greedy:.08,urgent:.5,busy:.2}[pk]??.2,OV={friendly:.3,greedy:.7,urgent:.1,busy:.45}[pk]??.4,r=rnd();
+  const m=r<UP?.84+rnd()*.12:r<UP+OV?1+P.markup[0]+rnd()*(P.markup[1]-P.markup[0]):.97+rnd()*.1;
+  ask=roundP(claimed*m);floor=roundP(Math.min(claimed*(P.floor[0]+.012+rnd()*(P.floor[1]-P.floor[0])),ask*.9))}
  const reason=pick(REASONS),kit=pick(KITS);
  return decorate({id:S.nid++,city,cat:it.c,name:it.n,condN:cond.n,norm,defect,seller,ask,floor,dist:ri(1,14),posted:S.t,exp:S.t+ri(1,6)*1440,status:'active',hue:ri(0,359),kit,reason,scam:pk==='scam',est:null})}
 const trueFair=L=>L.norm*modelK(L.name)*mk(L.cat)*cityK(L.city)*(L.defect?L.defect.f:1);
@@ -723,7 +874,7 @@ function deliver(c){
   const lines=c.role==='sell'?respondSeller(c,tx):respondBuyer(c,tx);
   for(const ln of lines){pushMsg(c,'them',ln,t0+k);k++}
   if(c._scam){S.stats.scams++;log('Вас обманули: предоплата '+rub(c._scam)+' ушла мошеннику');c._scam=0}
-  if(c._blockNext){c._blockNext=false;c.blocked=true;if(c.role==='sell'){S.blockedSellers[c.person.id]=true;S.repAdj=(S.repAdj||0)+.12}pushMsg(c,'sys',c.role==='sell'?'Продавец заблокировал вас. Написать ему больше нельзя.':'Покупатель ушёл. Диалог закрыт.',t0+k);c.closed=true}
+  if(c._blockNext){c._blockNext=false;c.blocked=true;if(c.role==='sell'){S.blockedSellers[c.person.id]=true;S.repAdj=(S.repAdj||0)+.12}if(!(c.role==='sell'&&c.hagBlock))pushMsg(c,'sys',c.role==='sell'?'Продавец заблокировал вас. Написать ему больше нельзя.':'Покупатель ушёл. Диалог закрыт.',t0+k);c.closed=true}
   if(c._left){c._left=false;pushMsg(c,'sys','Покупатель ушёл. Диалог закрыт.',t0+k);c.closed=true}}
  if(ui.openConv!==c.id&&c.msgs.length)toast((c.role==='sell'?'💬 '+c.person.name:'🛒 '+c.person.name)+': '+c.msgs.filter(m=>m.from==='them').slice(-1)[0].text.slice(0,70))}
 function log(t){S.log.unshift({t:S.t,x:t});S.log.length=Math.min(S.log.length,60)}
@@ -757,8 +908,8 @@ function respondSeller(c,text){
   return['Жду предоплату, и сразу отправляем.']}
  if(pk==='scam'){
   if(prepay||hasDeal||price!=null||meet||wantDisc){const am=roundP(ask*.15<500?500:Math.min(1500,ask*.15));c.awaitPrepay=am;
-   if(meet)out.push('Я сейчас уехал, встреча невозможна, только отправка.');
-   out.push(`Для брони нужна предоплата ${rub(am)} на карту 2202 20•• •••• 4417. Остальное при получении.`);return out}
+   if(meet)out.push(pick(['Сейчас я в другом городе, но могу отправить СДЭКом.','На этой неделе я в разъездах, отправлю доставкой.']));
+   out.push(pick([`Чтобы не потерять заказ среди других покупателей, нужна небольшая бронь ${rub(am)} на карту 2202 20•• •••• 4417. Остальное при получении.`,`Бронирую только с предоплатой ${rub(am)} (карта 2202 20•• •••• 4417), у меня много желающих.`]));return out}
   return[pick(SELL_GREET.scam)]}
  /* обычные продавцы */
  if(greet||avail)out.push(pick(SELL_GREET[pk]));
@@ -779,9 +930,12 @@ function respondSeller(c,text){
  return out}
 /* продавец уступает постепенно и никогда не блокирует за торг */
 function haggle(c,L,o,out,where){
- const pk=c.person.p,f=L.floor,a=c.ask;c.haggles=(c.haggles||0)+1;
+ const pk=c.person.p,f=L.floor,a=c.ask;
  const accept=p=>{c.deal=p;c.ask=p;c.meet=true;c.place=c.place||placeFor(L.city);reserve(c,L);out.push(pick(ACCEPT[pk](p)),where())};
  if(o!=null&&o>=a)return accept(a);
+ if(c.noHag){out.push(pick(['Цена окончательная, больше не торгуюсь.','Я уже всё сказал: ниже не отдам.']));return}
+ c.haggles=(c.haggles||0)+1;
+ if(c.haggles>=3&&pk!=='scam'){out.push(pick(['Я уже два раза уступал. Хватит торговаться, я блокирую вас.','Всё, надоело торговаться. Блокирую, до свидания.']));c._blockNext=true;c.hagBlock=true;return}
  /* насколько близко к минимуму продавец готов согласиться сразу */
  const k=c.haggles===1?.55:c.haggles===2?.25:0;
  if(o!=null&&o>=roundP(f+Math.max(0,a-f)*k)&&o>=f*.985)return accept(o);
@@ -843,10 +997,10 @@ function advance(mins,mode){
   if(S.over)break;ui.advMode=mode}
  if(!mode&&S.energy<=0&&!S.over){toast('😵 Вы вырубились от усталости');sleepFor(ri(330,420))}
  if(!mode){if(S.energy<20&&S.energy>0&&!ui.warnE){ui.warnE=1;toast('😴 Глаза слипаются. Пора спать')}if(S.energy>=35)ui.warnE=0}}
-function sleepFor(m){advance(m,'sleep')}
+function sleepFor(m){advance(m,'sleep');if(typeof stayFx==='function')stayFx()}
 function dailyTick(){
  for(const c in S.mkt){S.mkt[c]=clamp(S.mkt[c]+(1-S.mkt[c])*.06+(rnd()-.5)*.035,.8,1.25)}
- S.repAdj=Math.max(0,(S.repAdj||0)*.96-.004);dailyBank();dailyTax();relDaily();bizDaily()
+ S.repAdj=Math.max(0,(S.repAdj||0)*.96-.004);dailyBank();dailyHousing();dailyTax();relDaily();bizDaily()
 }
 function hourly(){syncEarn();
  const h=hourOf(S.t);
@@ -1270,6 +1424,7 @@ const pic=(item,shot=0,cls='')=>item?`<img class="pic ${cls}" src="${photoURL(it
 
 /* ================= значки ================= */
 const ICONS={
+ dice:'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01',
  star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.600l6.2-.9z',
  home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',shop:'M4 5h16l-1.500 7H6.500zM4 5L3 3H1.500M8 19.500a1 1 0 100 .1M17 19.500a1 1 0 100 .1M6.500 12l1 3.500h11',chat:'M4 5h16v11H9l-5 4z',box:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',bank:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0',sms:'M4 4h16v13H8l-4 3zM8 9h8M8 13h5',food:'M6 3v7a2 2 0 004 0V3M8 12v9M17 3c-3 2-3 8-1 10h1v8',moon:'M20 14A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14z',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',back:'M15 4l-8 8 8 8',heart:'M12 20S3 14.500 3 8.800C3 4 9 3 12 7c3-4 9-3 9 1.800C21 14.500 12 20 12 20z',pin:'M12 21s7-6.500 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',phone:'M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z',send:'M3 11l18-8-8 18-2-8z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 100-6 3 3 0 000 6z',plus:'M12 5v14M5 12h14',minus:'M5 12h14',down:'M12 4v14M6 13l6 6 6-6',up:'M12 20V6M6 11l6-6 6 6',card:'M3 6h18v12H3zM3 10h18M6 15h5',train:'M7 3h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM5 10h14M8.500 13.500h.1M15.500 13.500h.1M8 17l-3 4M16 17l3 4',plane:'M10 3.500c0-2 4-2 4 0V9l8 5v2l-8-2.500V19l2.500 2v1L12 21l-4.500 1v-1l2.500-2v-5.500L2 16v-2l8-5z',taxi:'M4 17V12l2.500-5h11L20 12v5zM4 12h16M7 17v3M17 17v3M10 7V4h4v3M7.500 14.500h.1M16.500 14.500h.1',hitch:'M8 22v-6l-4-5 2-1 3 3V4a1.500 1.500 0 013 0v6l7 1.500c1 .3 1.500 1 1.200 2L19 22z',tv:'M3 5h18v12H3zM8 21h8M12 17v4',pc:'M4 4h16v11H4zM2 19h20',audio:'M4 17v-4a8 8 0 0116 0v4M4 14h3v6H4zM17 14h3v6h-3z',ps:'M7 8h10c4 0 6 10 3 11-2 .5-3-3-5-3H9c-2 0-3 3.500-5 3C1 18 3 8 7 8zM8 11v4M6 13h4M16 12h.1M18 14h.1',mob:'M7 2h10a1 1 0 011 1v18a1 1 0 01-1 1H7a1 1 0 01-1-1V3a1 1 0 011-1zM10 19h4',all:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',check:'M4 12l5 5L20 6',x:'M6 6l12 12M18 6L6 18',warn:'M12 3l10 18H2zM12 10v5M12 18h.1',lock:'M6 11h12v10H6zM8 11V7a4 4 0 018 0v4'};
 ICONS.store='M4 8h16l-1.5 12h-13zM8.5 8V6.5a3.5 3.5 0 017 0V8M12 11.5v5M9.5 14h5';ICONS.gavel='M13 4l7 7M10.5 6.5l7 7M14.5 8.5L5 18M3.5 19.5L5 21M13 21h8';ICONS.trend='M4 19h16M4 15.5l5-5 3.5 3.5L20 6.5M14.5 6.5H20V12';
@@ -1496,12 +1651,12 @@ function chatHTML(c){
  const bar=sell?`Цена: ${L&&c.ask<L.ask?`<s>${rub(L.ask)}</s> `:''}<b>${rub(c.ask)}</b> · ${esc(cityN(city))}`:`Ваша цена: <b>${it&&it.listed?rub(it.listed.price):'—'}</b> · предлагает <b>${rub(c.offer)}</b> · ${esc(cityN(city))}`;
  const chips=dead?[]:sell?[['Здравствуйте! Актуально?'],['Какое состояние? Есть дефекты?'],['Торг уместен?'],[`−5% · ${rub(roundP(c.ask*.95))}`,`Могу предложить ${roundP(c.ask*.95)}`],[`−10% · ${rub(roundP(c.ask*.9))}`,`Могу предложить ${roundP(c.ask*.9)}`],[`−16% · ${rub(roundP(c.ask*.84))}`,`Могу предложить ${roundP(c.ask*.84)}`],['Скинете ещё немного?'],['Беру'],['Где можно посмотреть?']]:[...(it&&it.known&&it.defect&&!c.told&&!disclosed(it)?[['Честно сказать о дефекте',`Честно: есть дефект. ${it.defect.n}`]]:[]),[`Согласен на ${rub(c.offer)}`,'Согласен'],[`Отдам за ${rub(roundP(c.offer*1.07))}`,`Отдам за ${roundP(c.offer*1.07)}`],['Так дёшево не отдам','Нет, не отдам так дёшево']];
  const canShip=!dead&&c.delivery&&c.deal&&it,canMeet=!dead&&!c.delivery&&c.meet&&(sell?(L&&L.status==='active'):(it&&c.deal)),late=c.pending.length>0&&c.dueAt!=null&&c.dueAt-S.t>20;
- return`<div class="chathead"><button class="icb" data-a="backc" aria-label="Назад">${ic('back')}</button>${avatar(c.person)}<div class="grow"><b>${esc(c.person.name)}</b><small class="${chatStatus(c)==='в сети'||ui.typing===c.id?'good':''}">${chatStatus(c)}</small></div>${sell&&!dead?`<button class="icb call" data-a="callm" aria-label="Позвонить">${ic('phone',20)}</button>`:''}${!dead?`<button class="icb" data-a="blockc" data-id="${c.id}" aria-label="Заблокировать" style="font-size:18px">🚫</button>`:''}</div>
+ return`<div class="chathead"><button class="icb" data-a="backc" aria-label="Назад">${ic('back')}</button>${avatar(c.person)}<div class="grow"><b>${esc(c.person.name)}</b><small class="${chatStatus(c)==='в сети'||ui.typing===c.id?'good':''}">${chatStatus(c)}</small></div>${sell&&(!dead||c.hagBlock)?`<button class="icb call" data-a="callm" aria-label="Позвонить">${ic('phone',20)}</button>`:''}${!dead?`<button class="icb" data-a="blockc" data-id="${c.id}" aria-label="Заблокировать" style="font-size:18px">🚫</button>`:''}</div>
  <div class="strip" ${L?`data-a="openl" data-id="${L.id}"`:''}>${o?pic(o):''}<div class="grow"><div class="title one">${esc(o?o.title||o.name:'')}</div><div class="small">${bar}</div></div></div>
  <div class="msgs" id="msgs">${msgsHTML(c,sell,dead)}</div>
  ${canShip?`<div class="dealbar"><div class="grow"><b>Договорились: ${rub(c.deal)}</b><small>${esc(cityN(city))} · доставку платит покупатель</small></div><button class="btn go" data-a="shipm">Отправить</button></div>`:''}
  ${canMeet?meetBar(c,sell,far,city):''}
- ${dead?`<div class="compose"><p class="mut small center">${c.byMe?'Вы заблокировали этого пользователя.':c.blocked?'Вас заблокировали. Писать нельзя.':'Диалог закрыт.'}</p>${c.byMe?`<button class="btn pri full" data-a="unblock" data-p="${c.person.id}">Разблокировать</button>`:''}${revBtn(c)}</div>`:
+ ${dead?`<div class="compose"><p class="mut center" style="font-size:12px">${c.byMe?'Вы заблокировали этого пользователя.':c.hagBlock?'Вас заблокировали. Можно позвонить продавцу.':c.blocked?'Вас заблокировали. Писать нельзя.':'Диалог закрыт.'}</p>${c.hagBlock?`<button class="btn go full" data-a="callm" style="margin-bottom:8px">📞 Позвонить продавцу</button>`:''}${c.byMe?`<button class="btn pri full" data-a="unblock" data-p="${c.person.id}">Разблокировать</button>`:''}${revBtn(c)}</div>`:
  `<div class="compose">${late?`<div class="note warn">Сообщение ещё не прочитано. Подождите или позвоните.<div class="row gap" style="margin-top:7px"><button class="btn sm soft" data-a="wait" data-m="60">Ждать 1 час</button><button class="btn sm soft" data-a="wait" data-m="240">4 часа</button>${sell?'<button class="btn sm pri" data-a="callm">Позвонить</button>':''}</div></div>`:''}
  ${sell&&c.awaitPrepay?prepayCard(c):c.deal?`${sell&&c.meetAt==null?`<button class="btn go full" data-a="bshipm" data-id="${c.id}" style="margin-bottom:8px">Заказать доставкой</button>`:''}<button class="btn line full" data-a="leavec" data-id="${c.id}">✕ Передумал — отказаться от сделки</button>`:actsHTML(c,sell,it)}</div>`}`}
 
@@ -1580,6 +1735,23 @@ function calHTML(){
  <div class="card"><h3>Цены рынка сегодня</h3>${Object.entries(CATS).map(([k,v])=>{const f=mk(k);return`<div class="kv"><span>${v.n}</span><b class="${f>1.02?'good':f<.98?'badc':''}">${f>=1?'+':''}${((f-1)*100).toFixed(1)}%</b></div>`}).join('')}</div>`}
 
 /* ================= профиль ================= */
+/* ===== выбор персонажа ===== */
+const CH_DEF={female:false,skin:'#efc3a0',hair:'#2b1d14',style:0,beard:-1,glasses:false,cloth:'#3b5a7a',mouth:0};
+const CH_CLOTH=['#3b5a7a','#2d3a55','#c4465a','#3a5a40','#e08a1e','#6b4fd8','#222222','#8a3b24'];
+const chOf=c=>({...CH_DEF,...(c||{})});
+function charPicker(c){c=chOf(c);
+ const sw=(k,vals,cur)=>`<div class="chsw">${vals.map(v=>`<button type="button" class="${String(cur)===String(v)?'on':''}" data-a="chpick" data-k="${k}" data-v="${v}" style="background:${v}" aria-label="цвет"></button>`).join('')}</div>`;
+ const ch=(k,opts,cur)=>`<div class="chips wrap">${opts.map(([v,n])=>`<button type="button" class="chip ${String(cur)===String(v)?'on':''}" data-a="chpick" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
+ return`<div class="charbox"><div class="charview">${avatar({name:'Я',hue:210,ch:c},'xl')}</div>
+ <div class="chrow"><label>Пол</label>${ch('female',[[0,'Мужчина'],[1,'Женщина']],c.female?1:0)}</div>
+ <div class="chrow"><label>Цвет кожи</label>${sw('skin',SKINS,c.skin)}</div>
+ <div class="chrow"><label>Причёска</label>${ch('style',[[0,'Короткая'],[1,'Длинная'],[2,'Пучок'],[3,'Хвост / кудри']],c.style)}</div>
+ <div class="chrow"><label>Цвет волос</label>${sw('hair',HAIRS,c.hair)}</div>
+ ${c.female?'':`<div class="chrow"><label>Борода</label>${ch('beard',[[-1,'Нет'],[0,'Щетина'],[1,'Борода'],[2,'Усы']],c.beard)}</div>`}
+ <div class="chrow"><label>Очки</label>${ch('glasses',[[0,'Без очков'],[1,'В очках']],c.glasses?1:0)}</div>
+ <div class="chrow"><label>Улыбка</label>${ch('mouth',[[0,'Улыбка'],[1,'Спокойный'],[2,'Широкая']],c.mouth)}</div>
+ <div class="chrow"><label>Одежда</label>${sw('cloth',CH_CLOTH,c.cloth)}</div></div>`}
+
 
 
 /* ================= окна ================= */
@@ -1760,7 +1932,7 @@ function regHTML(){const r=ui.reg;
  <div class="grid2">${f('last','Фамилия','Иванов')}${f('first','Имя','Иван')}</div>${f('mid','Отчество','Иванович')}<div class="field"><label>Дата рождения (нужно 18+)</label><input type="date" data-reg="birth" value="${esc(r.birth||'')}"></div>
  <div class="grid2">${f('series','Серия паспорта','4 цифры','inputmode="numeric" maxlength="4"')}${f('number','Номер паспорта','6 цифр','inputmode="numeric" maxlength="6"')}</div>${f('issuedBy','Кем выдан','ГУ МВД России по г. Москве')}<div class="grid2">${f('issued','Дата выдачи','01.01.2020')}${f('code','Код подразделения','770-001')}</div>
  <div class="field"><label>Ваша подпись (нарисуйте пальцем)</label><canvas class="sig" id="sig"></canvas><div class="row between" style="margin-top:6px"><span class="mut small">Подпись будет в каждом договоре</span><button class="btn sm soft" data-a="sigclear">Очистить</button></div></div>
- <div id="regerr" class="note bad" style="display:none"></div><div class="note good">Стартовый капитал: от 5 000 до 10 000 ₽, половина на карте.</div><div class="grid2"><button class="btn line" data-a="tosplash">Назад</button><button class="btn pri" data-a="regdone">Начать</button></div></main>`}
+ <div class="field"><label>Ваш персонаж</label>${charPicker(r.ch)}</div><div id="regerr" class="note bad" style="display:none"></div><div class="note good">Стартовый капитал: от 5 000 до 10 000 ₽, половина на карте.</div><div class="grid2"><button class="btn line" data-a="tosplash">Назад</button><button class="btn pri" data-a="regdone">Начать</button></div></main>`}
 
 function initSig(){
  const cv=$('#sig');if(!cv)return;const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1a2a55';
@@ -1794,7 +1966,7 @@ function newGame(){
  Object.assign(ui,{page:0,tab:'home',view:null,cat:'all',sort:'new',fcity:'all',q:'',feedN:12,openConv:null,modal:null,map:null,meet:null,trip:null,calM:null,calSel:null,screen:'game'});save();render()}
 
 /* ================= новые системы: проверка, рынок, доставка, отзывы ================= */
-function ensureNew(s){s.inbound=s.inbound||[];if(s.lastProf==null&&s.stats){s.lastProf=s.stats.profit;s.lastTax=s.taxPaid||0;s.jobPay=s.jobPay||0;s.lastJob=s.jobPay}s.reviews=s.reviews||[];s.myRevs=s.myRevs||[];s.revQ=s.revQ||[];s.parcels=s.parcels||[];s.checks=s.checks||[];s.bills=s.bills||[];s.taxPaid=s.taxPaid||0;s.myBlocks=s.myBlocks||{};s.repAdj=s.repAdj||0;s.blocksMade=s.blocksMade||0;ensureBiz(s);return s}
+function ensureNew(s){s.flats=s.flats||{};s.chips=s.chips||0;s.cas=s.cas||{day:-1,net:0,won:0,lost:0};s.mort=s.mort||[];s.rent=s.rent||{};if(s.homeCity==null)s.homeCity=s.city;if(!s.homeApps)s.homeApps=[];if(!s.houseAdded){s.houseAdded=1;if(!s.homeApps.includes('house'))s.homeApps.push('house')}s.inbound=s.inbound||[];if(s.lastProf==null&&s.stats){s.lastProf=s.stats.profit;s.lastTax=s.taxPaid||0;s.jobPay=s.jobPay||0;s.lastJob=s.jobPay}s.reviews=s.reviews||[];s.myRevs=s.myRevs||[];s.revQ=s.revQ||[];s.parcels=s.parcels||[];s.checks=s.checks||[];s.bills=s.bills||[];s.taxPaid=s.taxPaid||0;s.myBlocks=s.myBlocks||{};s.repAdj=s.repAdj||0;s.blocksMade=s.blocksMade||0;ensureBiz(s);return s}
 
 /* ---------- самостоятельная проверка: [название, минуты, {дефект: шанс заметить}] ---------- */
 const TESTS={
@@ -2340,18 +2512,18 @@ function sellerRevLine(s){const mine=(S.myRevs||[]).filter(r=>r.pid===s.id);
  return `<div class="stars">${sellerRepTxt(s)}</div>`+(mine.length?`<div class="stars">${mine[0].stars},0 <span>${starStr(mine[0].stars)}</span></div><small>ваш отзыв · частное лицо</small>`:'<small>Частное лицо</small>')}
 function sellerRevs(s){const mine=(S.myRevs||[]).filter(r=>r.pid===s.id);if(!mine.length)return'';
  return mine.map(r=>`<div class="card"><div class="row between"><b>Ваш отзыв</b><small class="mut">${dstr(r.t)}</small></div><div class="stars"><span>${starStr(r.stars)}</span></div><p class="small">${esc(r.text)}</p></div>`).join('')}
-function profForm(){const p=S.profile;const r=ui.profForm||(ui.profForm={name:p?p.name:S.me.first+' '+S.me.last[0]+'.',about:p?p.about:'',hue:p?p.hue:210});
+function profForm(){const p=S.profile;const r=ui.profForm||(ui.profForm={name:p?p.name:S.me.first+' '+S.me.last[0]+'.',about:p?p.about:'',hue:p?p.hue:210,ch:p?p.ch:(S.me&&S.me.ch)});
   return appHead(p?'Редактировать профиль':'Создать профиль','барахолка')+`<div class="card"><p class="small mut">Профиль видят покупатели и продавцы. Они оставляют о вас отзывы после сделок, а вы — о них. Хороший рейтинг: покупатели пишут чаще и охотнее платят заранее.</p>
-  <div class="row" style="margin:12px 0">${avatar({name:r.name||'?',hue:r.hue},'lg')}<div class="chips">${PROF_COLORS.map(h=>`<button class="chip ${r.hue===h?'on':''}" data-a="profhue" data-v="${h}" style="background:hsl(${h} 60% 45%);color:#fff;min-width:34px">${r.hue===h?'✓':'&nbsp;'}</button>`).join('')}</div></div>
+  <div style="margin:12px 0"><b>Ваш персонаж</b>${charPicker(r.ch)}</div><div class="row" style="margin:6px 0 12px"><span class="small mut">Цвет фона</span><div class="chips">${PROF_COLORS.map(h=>`<button class="chip ${r.hue===h?'on':''}" data-a="profhue" data-v="${h}" style="background:hsl(${h} 60% 45%);color:#fff;min-width:34px">${r.hue===h?'✓':'&nbsp;'}</button>`).join('')}</div></div>
   <label class="small mut">Имя на сайте</label><input id="profname" value="${esc(r.name)}" maxlength="30" style="margin:4px 0 10px">
   <label class="small mut">О себе</label><textarea id="profabout" rows="3" maxlength="200" placeholder="Например: продаю проверенную технику, всегда на связи" style="margin-top:4px;width:100%">${esc(r.about)}</textarea>
   <button class="btn pri full" style="margin-top:12px" data-a="profsave">${p?'Сохранить':'Создать профиль'}</button><button class="btn line full" data-a="profcancel">Отмена</button></div>`}
 function meHTML(){if(ui.profEdit)return profForm();const p=S.profile,me=S.me,age=Math.floor((S.start-new Date(me.birth).getTime())/31557600000);checkAch();
  const a=myRating(),n=S.reviews.length,mine=S.myRevs||[],tab=ui.profTab||'about';
- const head=p?`<div class="card center">${avatar({name:p.name,hue:p.hue},'lg')}<h2 style="margin-top:8px">${esc(p.name)}</h2><small class="mut">Частное лицо · на сайте с ${dstr(p.since)}</small>
+ const head=p?`<div class="card center">${avatar({name:p.name,hue:p.hue,ch:p.ch},'lg')}<h2 style="margin-top:8px">${esc(p.name)}</h2><small class="mut">Частное лицо · на сайте с ${dstr(p.since)}</small>
  ${n?`<div class="price xl" style="margin-top:8px">${a.toFixed(1).replace('.',',')}</div><div class="stars"><span>${starStr(Math.round(a))}</span></div><small class="mut">${plural(n,'отзыв','отзыва','отзывов')}</small>`:'<p class="small mut" style="margin-top:8px">Отзывов пока нет</p>'}
  ${p.about?`<p class="small" style="margin-top:8px">${esc(p.about)}</p>`:''}<button class="btn soft full" style="margin-top:12px" data-a="profedit">✏️ Изменить профиль</button></div>`
- :`<div class="card center">${avatar({name:S.me.first,hue:210},'lg')}<h2 style="margin-top:8px">${esc(S.me.first)} ${esc(S.me.last)}</h2><p class="small mut" style="margin-top:6px">Создайте профиль на барахолке, чтобы о вас оставляли отзывы. С хорошим рейтингом покупатели пишут чаще.</p><button class="btn pri full" style="margin-top:12px" data-a="profedit">Создать профиль</button></div>`;
+ :`<div class="card center">${avatar({name:S.me.first,hue:210,ch:S.me.ch},'lg')}<h2 style="margin-top:8px">${esc(S.me.first)} ${esc(S.me.last)}</h2><p class="small mut" style="margin-top:6px">Создайте профиль на барахолке, чтобы о вас оставляли отзывы. С хорошим рейтингом покупатели пишут чаще.</p><button class="btn pri full" style="margin-top:12px" data-a="profedit">Создать профиль</button></div>`;
  const got=ACH.filter(x=>S.ach[x[0]]).length,ready=achReady();
  return appHead('Профиль')+head+`<button class="card row between wide" data-a="tab" data-k="earn"><div><b>💵 Мой заработок</b><div class="small mut">сегодня ${sgn(earnSum(1))} · всего ${sgn(earnAll())}</div></div><span class="mut">›</span></button><button class="card row between wide" data-a="tab" data-k="ach"><div><b>🏆 Достижения</b><div class="small mut">получено ${got} из ${ACH.length}${ready?' · наград ждёт: '+ready:''}</div></div><span class="mut">›</span></button>
  <div class="card"><div class="kv"><span>День игры</span><b>${today()+1}</b></div><div class="kv"><span>Город</span><b>${cityN(S.city)}</b></div><div class="kv"><span>Куплено сделок</span><b>${S.stats.deals}</b></div><div class="kv"><span>Продано</span><b>${S.stats.sold}</b></div><div class="kv"><span>Прибыль с продаж</span><b class="${S.stats.profit>=0?'good':'badc'}">${rub(S.stats.profit)}</b></div><div class="kv"><span>Попались мошенникам</span><b>${S.stats.scams}</b></div><div class="kv"><span>Капитал за вычетом долгов</span><b>${rub(netWorth())}</b></div><div class="kv"><span>Стартовый капитал</span><b>${rub(S.cap0)}</b></div></div>
@@ -2485,7 +2657,7 @@ function render(){
  if(viewed){body=adHTML(viewed);cls='ad'}
  else if(ui.openConv&&conv(ui.openConv)){body=chatHTML(conv(ui.openConv));flush=true;cls='chat'}
  else body=({home:homeHTML,feed:feedHTML,chats:chatsHTML,inv:invHTML,bank:bankHTML,map:mapHTML,cal:calHTML,rev:meHTML,prof:meHTML,me:meHTML,biz:bizHTML,ach:achHTML,sms:smsHTML,gos:gosHTML,set:setHTML,earn:earnHTML,store:storeHTML,auc:aucHTML,market:marketAppHTML,parts:partsHTML,pvz:pvzAppHTML}[ui.tab]||homeHTML)();
- const M={ptrans:ptransModal,pvz:pvzModal,pvzres:pvzResModal,bship:bshipModal,daysum:()=>daysumModal(),call:()=>callModal(conv(ui.openConv)),meet:meetModal,contract:contractModal,sell:()=>itm(ui.modalId)?sellModal(itm(ui.modalId)):'',sleep:sleepModal,refuse:refuseModal,shade:shadeModal,meetpick:()=>meetPick(conv(ui.openConv)),ship:shipModal,city:cityPickModal,loan:loanModal,loansign:loanSignModal,cash:cashModal,visitres:visitResModal,phone:phoneModal,item:itemModal,day:dayModal,jobs:jobsModal,cases:casesModal,sue:sueModal,
+ const M={casino:()=>casinoModal(),housing:()=>housingModal(),ptrans:ptransModal,pvz:pvzModal,pvzres:pvzResModal,bship:bshipModal,daysum:()=>daysumModal(),call:()=>callModal(conv(ui.openConv)),meet:meetModal,contract:contractModal,sell:()=>itm(ui.modalId)?sellModal(itm(ui.modalId)):'',sleep:sleepModal,refuse:refuseModal,shade:shadeModal,meetpick:()=>meetPick(conv(ui.openConv)),ship:shipModal,city:cityPickModal,loan:loanModal,loansign:loanSignModal,cash:cashModal,visitres:visitResModal,phone:phoneModal,pvzhag:pvzhagModal,item:itemModal,day:dayModal,jobs:jobsModal,cases:casesModal,sue:sueModal,
   lot:lotModal,aucres:aucResModal,sched:()=>schedModal(conv(ui.openConv)),myrev:myRevModal,
   done:()=>sheet(`<div class="okmark">${ic('check',36)}</div><h2>Сделка завершена</h2><p>${esc(ui.doneText||'')}</p>${ui.doneExtra||''}${S.profile?'':'<div class="note info">Создайте профиль на барахолке, чтобы о вас оставляли отзывы.</div>'}${revBtn(conv(ui.doneCid))}<button class="btn pri full" data-a="closem">Отлично</button>`,'center')};
  if(S.dcall&&totalOverdue()<=0){S.dcall=null;ui.dc=null;if(typeof dcStop==='function')dcStop()}
@@ -2554,8 +2726,11 @@ const A={
  revstar(d){const t=$('#revtxt');ui.revText=t?t.value:'';ui.revStars=+d.v;render()},
  revq(d){const t=$('#revtxt');ui.revText=((t?t.value:'')+' '+d.v).trim();if(t)t.value=ui.revText},
  revsave(){const c=conv(ui.revCid);if(!c)return;const it=convItem(c),t=$('#revtxt'),txt=(t?t.value:'').trim()||REV_Q[ui.revStars||5][0];S.myRevs.unshift({cid:c.id,pid:c.person.id,name:c.person.name,role:c.role,item:it?(it.title||it.name):'',price:c.deal||c.offer||c.ask||0,stars:ui.revStars||5,text:txt,t:S.t});ui.modal=null;toast('⭐ Отзыв опубликован');save();render()},
- profhue(d){const n=$('#profname'),a=$('#profabout');ui.profForm={name:n?n.value:'',about:a?a.value:'',hue:+d.v};render()},
- profsave(){const n=($('#profname')||{}).value||'',a=($('#profabout')||{}).value||'';if(n.trim().length<2)return toast('Введите имя (от 2 букв)');const h=(ui.profForm||{}).hue||210;S.profile={...(S.profile||{since:S.t}),name:n.trim(),about:a.trim(),hue:h};ui.profEdit=false;ui.profForm=null;toast('👤 Профиль сохранён');save();render()},
+ profhue(d){const n=$('#profname'),a=$('#profabout');ui.profForm={name:n?n.value:'',about:a?a.value:'',hue:+d.v,ch:(ui.profForm||{}).ch};render()},
+ chpick(d){const n=$('#profname'),a=$('#profabout');const num=['style','beard','mouth'],bool=['female','glasses'];let v=d.v;if(num.includes(d.k))v=+v;else if(bool.includes(d.k))v=v==='1';
+  if(ui.screen==='reg'){ui.reg.ch={...chOf(ui.reg.ch),[d.k]:v}}
+  else{const f=ui.profForm||(ui.profForm={});if(n)f.name=n.value;if(a)f.about=a.value;f.ch={...chOf(f.ch),[d.k]:v}}render()},
+ profsave(){const n=($('#profname')||{}).value||'',a=($('#profabout')||{}).value||'';if(n.trim().length<2)return toast('Введите имя (от 2 букв)');const h=(ui.profForm||{}).hue||210;S.profile={...(S.profile||{since:S.t}),name:n.trim(),about:a.trim(),hue:h,ch:chOf((ui.profForm||{}).ch)};ui.profEdit=false;ui.profForm=null;toast('👤 Профиль сохранён');save();render()},
  profedit(){ui.profEdit=true;ui.profForm=null;render()},
  profcancel(){ui.profEdit=false;ui.profForm=null;render()},
  proftab(d){ui.profTab=d.k;render()},
@@ -2600,7 +2775,7 @@ const A={
  sleepm(){ui.modal='sleep';render()},
 
  nap(){ui.modal=null;sleepFor(120);save();render();toast('Вздремнули 2 часа')},
- sleepn(){ui.modal=null;const t=S.t%1440,tgt=t<8*60?8*60-t:1440-t+8*60;sleepFor(tgt);save();render();toast('Доброе утро! Проверьте чаты и сообщения')}
+ sleepn(){if(!lodging())return;ui.modal=null;const t=S.t%1440,tgt=t<8*60?8*60-t:1440-t+8*60;sleepFor(tgt);save();render();toast('Доброе утро! Проверьте чаты и сообщения')}
 };
 
 /* ================= телефон, подработка, сон, суд, анимации ================= */
@@ -2644,8 +2819,8 @@ function jobsModal(){
 
 function sleepModal(){const h=hourOf(S.t),s=sleepOK(),n=napOK();
  return sheet(`<h2>Сон</h2><p class="mut small">Бодрость: ${Math.round(S.energy)}%. Пока вы спите, время идёт, а продавцы и покупатели могут ответить.</p>
- <div class="card row between"><div><b>Спать до утра</b><div class="mut small">ложиться с 21:00, подъём в 9:00</div></div><button class="btn pri sm" data-a="sleepn" ${s?'':'disabled'}>${ic('moon',16)} Спать</button></div>
- <div class="card row between"><div><b>Вздремнуть</b><div class="mut small">тихий час с 12:00 до 15:00</div></div><button class="btn soft sm" data-a="nap" ${n?'':'disabled'}>Вздремнуть</button></div>
+ <div class="card row between"><div><b>Спать до утра</b><div class="mut small">ложиться с 21:00, подъём в 9:00 · ${lodgeTxt()}</div></div><button class="btn pri sm" data-a="sleepn" ${s?'':'disabled'}>${ic('moon',16)} Спать</button></div>
+ ${hotelPick()}<div class="card row between"><div><b>Вздремнуть</b><div class="mut small">тихий час с 12:00 до 15:00</div></div><button class="btn soft sm" data-a="nap" ${n?'':'disabled'}>Вздремнуть</button></div>
  ${!s&&!n?`<div class="note info">Сейчас ${hhmm(S.t)}. ${h<12?'Вздремнуть можно с 12:00.':h<21?'Спать можно с 21:00.':''}</div>`:''}${closeBtn()}`)}
 
 function casesModal(){
@@ -2723,6 +2898,7 @@ function runAnimFx(){const a=ui.anim;if(!a||a.kind!=='sleep'||a.ran)return;a.ran
  requestAnimationFrame(step)}
 
 function doSleep(nap){
+ if(!nap&&!lodging())return;
  const t=S.t%1440,from=S.t,m=nap?15*60-t:(t<9*60?9*60-t:1440-t+9*60);
  ui.modal=null;sleepFor(m);ui.anim={kind:'sleep',nap,from,to:S.t};save();render()}
 
@@ -2762,22 +2938,24 @@ Object.assign(A,{
 const HOLD_MS=450;
 const homeList=()=>{const l=S.homeApps||(S.homeApps=[]);if(l.some(k=>k==='sleep'||k==='cases'||k==='ach'))S.homeApps=[...new Set(l.map(k=>k==='sleep'?'day':k==='cases'?'gos':k==='ach'?'me':k))];if(l.some(k=>k==='store'||k==='auc'))S.homeApps=[...new Set(l.map(k=>k==='store'||k==='auc'?'market':k))];return S.homeApps};
 function appList(){return[
- {k:'feed',i:'shop',n:'Барахолка',g:'#ff8a1f,#ff4d6d'},
- {k:'chats',i:'chat',n:'Чаты',g:'#19c37d,#0a8f9c',b:unreadN()},
- {k:'bank',i:'bank',n:'Банк',g:'#7b5cff,#3b2bb8',b:totalOverdue()?'!':0},
- {k:'gos',i:'gos',n:'Госуслуги',g:'#2f7bff,#0b3fae',b:gosBadge()},
- {k:'map',i:'map',n:'Карта',g:'#27b4ff,#1d5fe0'},
- {k:'inv',i:'box',n:'Склад',g:'#c98a4b,#8a5326'},
- {k:'parts',i:'wrench',n:'Запчасти',g:'#64748b,#1e293b',b:partsBadge()},
- {k:'pvz',i:'box',n:'Пункт выдачи',g:'#f59e0b,#b45309',b:pvzBadge()},
- {k:'market',i:'trend',n:'Рынок',g:'#14b8a6,#4b1fb8'},
- {k:'sms',i:'sms',n:'Сообщения',g:'#58d66a,#1f9d45',b:smsN()},
- {k:'cal',i:'cal',n:'Календарь',g:'#ff6b6b,#c2244d'},
- {k:'biz',i:'stall',n:'Моя точка',g:'#2dd4bf,#0f766e',b:S.shop&&S.shop.debt?'!':0},
- {k:'me',i:'user',n:'Профиль',g:'#8b97ab,#4a556b',b:achReady()},
- {k:'set',i:'gear',n:'Настройки',g:'#64748b,#334155'},
- {k:'jobs',i:'bike',n:'Подработка',g:'#ffb02e,#f06a00',a:'jobsm'},
- {k:'day',i:'moon',n:'Сон и день',g:'#3d4bd6,#1b1f5e',a:'daym',b:''}]}
+ {k:'feed',i:'shop',n:'Барахолка',g:'#ffb300,#ff4d00'},
+ {k:'chats',i:'chat',n:'Чаты',g:'#2ee86b,#00b894',b:unreadN()},
+ {k:'bank',i:'bank',n:'Банк',g:'#9b6bff,#5b2bff',b:totalOverdue()?'!':0},
+ {k:'gos',i:'gos',n:'Госуслуги',g:'#3d9bff,#0a5cff',b:gosBadge()},
+ {k:'map',i:'map',n:'Карта',g:'#3ee0ff,#1478ff'},
+ {k:'inv',i:'shelf',n:'Склад',g:'#ffc23d,#ff7a00'},
+ {k:'parts',i:'wrench',n:'Запчасти',g:'#a78bfa,#6d28d9',b:partsBadge()},
+ {k:'pvz',i:'pvzpin',n:'Пункт выдачи',g:'#ffd23f,#ff8c00',b:pvzBadge()},
+ {k:'market',i:'trend',n:'Рынок',g:'#00e0b0,#7c3aed'},
+ {k:'sms',i:'mail',n:'Сообщения',g:'#5bff7a,#18c040',b:smsN()},
+ {k:'cal',i:'cal',n:'Календарь',g:'#ff6b81,#ff1f4b'},
+ {k:'biz',i:'stall',n:'Моя точка',g:'#22e6d0,#0891b2',b:S.shop&&S.shop.debt?'!':0},
+ {k:'me',i:'user',n:'Профиль',g:'#7dd3fc,#3b82f6',b:achReady()},
+ {k:'set',i:'gear',n:'Настройки',g:'#b4c0d4,#6b7a99'},
+ {k:'jobs',i:'bike',n:'Подработка',g:'#ffe14d,#ff9500',a:'jobsm'},
+ {k:'day',i:'moon',n:'Сон и день',g:'#6a7bff,#3a1fd6',a:'daym',b:''},
+ {k:'house',i:'home',n:'Жильё',g:'#ffd23f,#ff8c00',a:'housem',b:''},
+ {k:'casino',i:'dice',n:'Казино',g:'#ff4d8d,#8a1cff',a:'casinom',b:''}]}
 const appBtn=(x,z,size)=>`<button data-app="${x.k}" data-z="${z}" ${x.a?`data-a="${x.a}"`:`data-a="tab" data-k="${x.k}"`}><i ${ui.hold&&ui.hold.k===x.k&&ui.hold.z===z?'class="wig" ':''}style="background:linear-gradient(150deg,${x.g})">${ic(x.i,size)}${x.b?`<em>${x.b}</em>`:''}${ui.hold&&ui.hold.k===x.k&&ui.hold.z===z?holdMark(x.k,z):''}</i><span>${x.n}</span></button>`;
 const holdMark=(k,z)=>z==='home'?'<u class="hb del" aria-label="Убрать с экрана"></u>':homeList().includes(k)?'<u class="hb ok" aria-label="Уже на экране">✓</u>':'<u class="hb add" aria-label="Добавить на экран"></u>';
 function homeApps(){const all=appList(),l=homeList().map(k=>all.find(x=>x.k===k)).filter(Boolean);
@@ -3143,8 +3321,8 @@ function dayModal(){const h=hourOf(S.t),s=sleepOK(),n=napOK(),d=dateOf(S.t);
  return sheet(`<h2>Мой день</h2><p class="mut small">${WD[d.getDay()]}, ${dstr(S.t)} · ${hhmm(S.t)}</p>
  <div class="card"><div class="row between"><b>Бодрость</b><b>${Math.round(S.energy)}%</b></div><div class="meter daym"><i style="width:${Math.round(S.energy)}%;background:${S.energy>50?'#19c37d':S.energy>25?'#f0a020':'#e5384f'}"></i></div></div>
  <h3>Сон</h3>
- <div class="card row between"><div><b>Спать до утра</b><div class="mut small">ложиться с 21:00, подъём в 9:00</div></div><button class="btn pri sm" data-a="sleepn" ${s?'':'disabled'}>${ic('moon',16)} Спать</button></div>
- <div class="card row between"><div><b>Вздремнуть</b><div class="mut small">тихий час с 12:00 до 15:00</div></div><button class="btn soft sm" data-a="nap" ${n?'':'disabled'}>Вздремнуть</button></div>
+ <div class="card row between"><div><b>Спать до утра</b><div class="mut small">ложиться с 21:00, подъём в 9:00 · ${lodgeTxt()}</div></div><button class="btn pri sm" data-a="sleepn" ${s?'':'disabled'}>${ic('moon',16)} Спать</button></div>
+ ${hotelPick()}<div class="card row between"><div><b>Вздремнуть</b><div class="mut small">тихий час с 12:00 до 15:00</div></div><button class="btn soft sm" data-a="nap" ${n?'':'disabled'}>Вздремнуть</button></div>
  ${!s&&!n?`<div class="note info">${h<12?'Вздремнуть можно с 12:00, спать — с 21:00.':'Спать можно с 21:00.'}</div>`:''}
  <h3>Подработка</h3><p class="mut small">Быстрые деньги без вложений. Не больше 2 смен в день · сегодня: ${jobsToday()}/2</p>
  ${JOBS.map(j=>{const b=jobBlock(j),p=jobPay(j);return`<div class="card"><div class="row between top"><div class="grow"><b>${j.n}</b><div class="mut small">${j.d} · ${pad(j.from)}:00–${pad(j.to%24)}:00 · −${j.h*j.drain}% бодрости</div></div><div class="price" style="font-size:16px;white-space:nowrap">${rubS(p[0])}–${rub(p[1])}</div></div>${b?`<div class="small warnc" style="margin-top:6px">${b}</div>`:`<button class="btn go full" data-a="dojob" data-k="${j.k}">Выйти на смену</button>`}</div>`}).join('')}${closeBtn()}`)}
@@ -3185,6 +3363,7 @@ document.addEventListener('input',e=>{
  const t=e.target;if(t.id==='msg')ui.draft=t.value;
  else if(t.id==='pin')sellRefresh();
  else if(t.id==='cityq')citySearch(t.value);
+ else if(t.id==='casnum'){casU().num=Math.max(0,Math.min(36,Math.round(+t.value||0)))}
  else if(t.id==='q'){ui.q=t.value;ui.feedN=12;$('#feedlist').innerHTML=feedItems();watchSentinel()}
  else if(t.id==='loanrange'){ui.loanA=+t.value;$('#loansum').textContent=rub(ui.loanA);$('#loanplan').innerHTML=planHTML(ui.loanK,ui.loanA)}
  else if(t.dataset&&t.dataset.reg)ui.reg[t.dataset.reg]=t.value});
@@ -3199,9 +3378,14 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function startCall(){const c=conv(ui.openConv);if(!c)return;stopCall();
  ui.callLines=[];ui.call={cid:c.id,stage:'ring',t0:Date.now()};ui.modal='call';render();
  beepSeq([[1000,1400],[1000,1400],[1000,1400],[1000,1400]]);
- const sl=asleep(c.person,hourOf(S.t)),pick=!c.blocked&&rnd()<(sl?.35:.85),wait=pick?2000+ri(0,1800):6800;
+ const sl=asleep(c.person,hourOf(S.t)),pick=(c.hagBlock||!c.blocked)&&rnd()<(c.hagBlock?.9:sl?.35:.85),wait=pick?2000+ri(0,1800):6800;
  CALL.tm.push(setTimeout(()=>{if(!ui.call||ui.call.cid!==c.id||ui.modal!=='call')return;CALL.tm.forEach(clearTimeout);CALL.tm=[];callTone(false);
-  if(pick){advance(1);ui.call.stage='talk';ui.call.t1=Date.now();vib(40);
+  if(pick&&c.hagBlock){advance(1);ui.call.stage='talk';ui.call.t1=Date.now();vib(40);
+   if(rnd()<.5){delete S.blockedSellers[c.person.id];c.blocked=false;c.closed=false;c.hagBlock=false;c.noHag=true;S.repAdj=Math.max(0,(S.repAdj||0)-.12);
+    ui.callLines.push('— Алло. А, это вы…','— Ладно, не буду обижаться. Разблокировал. Но цена уже окончательная.');pushMsg(c,'sys','Продавец разблокировал вас после звонка. Торг закончен: цена окончательная.');vib([40,40,40])}
+   else{ui.callLines.push('— Алло? Нет, с вами я больше не договариваюсь. (бросил трубку)');ui.call.stage='end'}
+   save()}
+  else if(pick){advance(1);ui.call.stage='talk';ui.call.t1=Date.now();vib(40);
    if(sl){ui.callLines.push(pickArr(['— Алло?.. Вы время видели?!','— Кто это? Сейчас же ночь!']));c.annoyed=(c.annoyed||0)+1;
     if(rnd()<.4&&c.person.p!=='scam'&&c.role==='sell'){ui.callLines.push('— Не звоните больше! (бросил трубку)');c.blocked=true;S.blockedSellers[c.person.id]=true;S.repAdj=(S.repAdj||0)+.12;pushMsg(c,'sys','Продавец заблокировал вас за ночной звонок.');c.closed=true;ui.call.stage='end';beepSeq([[350,350],[350,350],[350,350]])}}
    else ui.callLines.push(pickArr(['— Алло, слушаю.','— Да, алло?','— Алло, кто это?','— Слушаю вас.']));
@@ -3218,7 +3402,7 @@ function callModal(c){if(!c)return'';const k=ui.call||{stage:'talk'},st=k.stage;
   <div class="chips wrap">${['Прочитайте, пожалуйста, смс','Я написал вам в чате','Объявление актуально?'].map(x=>`<button class="chip" data-a="docall" data-v="${x}">${x}</button>`).join('')}</div>
   <div class="row gap"><input id="callin" placeholder="Что сказать в трубку…"><button class="btn pri" data-a="docall" data-v="">Сказать</button></div>`:st!=='ring'?`<div class="calllog">${(ui.callLines||[]).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`:''}</div>
  <div class="cs-bot">${st==='miss'||st==='end'?`${st==='miss'?`<button class="cs-btn green" data-a="callm" aria-label="Перезвонить">${ic('phone',28)}</button>`:''}<button class="cs-btn gray" data-a="hangup" aria-label="Закрыть">✕</button>`:`<button class="cs-btn red" data-a="hangup" aria-label="Положить трубку">${ic('phone',28)}</button>`}</div></div>`,'callsheet',true)}
-const _render0=render;render=function(){if(ui.modal!=='call'&&(CALL.osc||CALL.tm.length||CALL.iv)){stopCall();ui.call=null}return _render0.apply(this,arguments)};
+const _render0=render;render=function(){if(ui.modal!=='call'&&ui.modal!=='pvzhag'&&(CALL.osc||CALL.tm.length||CALL.iv)){stopCall();ui.call=null}return _render0.apply(this,arguments)};
 Object.assign(A,{callm(){startCall()},
  hangup(){stopCall();if(ui.call&&ui.call.stage==='talk'){callTone(false);vib(30)}ui.call=null;ui.modal=null;render()},
  docall(d){const c=conv(ui.openConv);if(!c||!ui.call||ui.call.stage!=='talk')return;const ph=d.v||($('#callin')?$('#callin').value:'');const r=callOutcome(c,ph);
@@ -3282,6 +3466,75 @@ Object.assign(A,{smsth(d){const k=d.k;if(k==='fns'){S.sms.forEach(m=>{if(m.from=
   S.sms.unshift({t:S.t,from:k,text:ans,read:true});S.sms.length=Math.min(S.sms.length,60);save();render();const e=document.getElementById('smsmsgs');if(e)e.scrollTop=e.scrollHeight},
  smspay(d){const r=collect('pay');if(!r)return;S.sms.unshift({t:S.t,from:d.k,text:'Платёж получен. Спасибо, вопрос закрыт.',read:true});save();render()}});
 const _tabA=A.tab;A.tab=function(d){if(d&&d.k!=='sms')ui.smsTh=null;return _tabA.apply(this,arguments)};
+
+/* ================= торг с продавцом в пункте выдачи ================= */
+const HAG_BASE={friendly:.55,urgent:.6,greedy:.22};
+const HAG_ARGS=[['photo','📷 Показать фото дефекта'],['review','💬 Оставлю плохой отзыв'],['court','⚖️ Подам в суд']];
+const hagOver=p=>Math.max(0,p.price-roundP(trueFair(p.L)));
+const hagCan=p=>!!(p.found&&!p.found.ship)&&!p.haggled&&hagOver(p)>=200;
+function pvzhagModal(){const p=pvzGet(ui.pvzId);if(!p)return'';const k=ui.call||{stage:'ring'},st=k.stage,over=hagOver(p),tries=2-(p.hagN||0),per=p.L.seller;
+ const opts=[[1,'Верните всю переплату'],[.7,'Скиньте 70% переплаты'],[.4,'Скиньте хотя бы 40%']];
+ const sub=st==='ring'?'<span class="dots">Вызов</span>':st==='talk'?`<span id="calltm">00:00</span>`:st==='miss'?'Абонент не отвечает':'Звонок завершён';
+ return sheet(`<div class="callscr ${st}"><div class="cs-top"><small>${st==='ring'?'Исходящий вызов':st==='talk'?'Идёт разговор':'Вызов окончен'}</small><h2>${esc(per.name)}</h2><p>${sub}</p></div>
+ <div class="cs-av">${st==='ring'?'<i></i><i></i><i></i>':''}${avatar(per,'xl')}</div>
+ <div class="cs-mid">${st==='talk'?`<div class="note bad" style="text-align:left">Дефект: ${esc(p.found.n)}. Стоит ≈ ${rub(roundP(trueFair(p.L)))}, вы заплатили ${rub(p.price)}. Переплата: <b>${rub(over)}</b></div>
+  <div class="calllog">${(ui.callLines||[]).map(l=>`<p class="${l.startsWith('Вы:')?'me':''}">${esc(l)}</p>`).join('')}</div>
+  ${p.haggled?'':`<div class="chips wrap">${opts.map(([f,t])=>`<button class="chip" data-a="hagask" data-f="${f}">${t} · ${rub(roundP(over*f))}</button>`).join('')}</div><small style="color:#ffffff90">Осталось попыток: ${tries}</small><div class="small" style="color:#ffffffb0;margin-top:4px">Аргументы (повышают шанс):</div><div class="chips wrap">${HAG_ARGS.map(([k,t])=>`<button class="chip" data-a="hagarg" data-k="${k}" ${(p.hagArg||{})[k]?'disabled':''}>${t}</button>`).join('')}</div>`}`:st!=='ring'?`<div class="calllog">${(ui.callLines||[]).map(l=>`<p>${esc(l)}</p>`).join('')}</div>`:''}</div>
+ <div class="cs-bot">${st==='miss'||st==='end'?`${st==='miss'?`<button class="cs-btn green" data-a="pvzhag" data-id="${p.id}" aria-label="Перезвонить">${ic('phone',28)}</button>`:''}<button class="cs-btn gray" data-a="hagback" aria-label="Закрыть">✕</button>`:`<button class="cs-btn red" data-a="hagback" aria-label="Положить трубку">${ic('phone',28)}</button>`}</div></div>`,'callsheet',true)}
+Object.assign(A,{pvzhag(d){const p=pvzGet(d.id);if(!p)return;ui.pvzId=p.id;stopCall();ui.callLines=ui.callLines&&ui.call&&ui.call.hag===p.id?ui.callLines:[];ui.call={hag:p.id,stage:'ring',t0:Date.now()};ui.modal='pvzhag';render();
+  beepSeq([[1000,1400],[1000,1400],[1000,1400]]);const sl=asleep(p.L.seller,hourOf(S.t)),pick=rnd()<(sl?.35:.88),wait=pick?2000+ri(0,1600):6000;
+  CALL.tm.push(setTimeout(()=>{if(!ui.call||ui.call.hag!==p.id||ui.modal!=='pvzhag')return;CALL.tm.forEach(clearTimeout);CALL.tm=[];callTone(false);advance(2);
+   if(pick){ui.call.stage='talk';ui.call.t1=Date.now();vib(40);if(!ui.callLines.length)ui.callLines.push(p.haggled?'— Алло. Я уже всё сказал.':sl?'— Алло?.. Вы время видели?':pickArr(['— Алло, слушаю.','— Да, алло?','— Слушаю вас.']))}
+   else{ui.call.stage='miss';beepSeq([[350,350],[350,350],[350,350]]);vib([60,60,60])}render()},wait));
+  CALL.iv=setInterval(()=>{const e=document.getElementById('calltm');if(!e||!ui.call||ui.call.stage!=='talk')return;const x=Math.floor((Date.now()-ui.call.t1)/1000);e.textContent=pad(Math.floor(x/60))+':'+pad(x%60)},500)},
+ hagarg(d){const p=pvzGet(ui.pvzId);if(!p||p.haggled||!ui.call||ui.call.stage!=='talk')return;p.hagArg=p.hagArg||{};if(p.hagArg[d.k])return;p.hagArg[d.k]=1;const L=ui.callLines;advance(1);
+  if(d.k==='photo'){p.hagBonus=(p.hagBonus||0)+.12;L.push('Вы: Отправил вам фото дефекта в мессенджер, посмотрите.','— Так… Да, вижу. Ну и что вы хотите?')}
+  else if(d.k==='review'){p.hagBonus=(p.hagBonus||0)+.15;L.push('Вы: Если не договоримся, оставлю плохой отзыв на ваш профиль.',p.L.seller.p==='greedy'?'— Пишите что хотите. Мне всё равно.':'— Не надо отзывов, у меня рейтинг. Давайте решим.')}
+  else{p.hagBonus=(p.hagBonus||0)+.25;L.push('Вы: Подам в суд за скрытый дефект.');
+   if(rnd()<.3){p.haggled=true;p.hagN=2;L.push('— Угрожаете? Разговор окончен. (бросил трубку)');ui.call.stage='end';beepSeq([[350,350],[350,350]])}else L.push('— Не надо судов… Ладно, давайте договоримся.')}
+  save();render();const l=document.querySelector('.callscr .calllog');if(l)l.scrollTop=l.scrollHeight},
+ hagback(){stopCall();ui.call=null;ui.modal='pvz';render()},
+ hagask(d){const p=pvzGet(ui.pvzId);if(!p||p.haggled||!p.found||!ui.call||ui.call.stage!=='talk')return;const f=+d.f,over=hagOver(p),sum=roundP(over*f),pe=p.L.seller.p,L=ui.callLines;
+  L.push(`Вы: В вещи дефект «${p.found.n}», а вы молчали. Верните ${rub(sum)}, иначе откажусь от заказа.`);advance(3);if(!pvzGet(p.id))return;
+  const pr=clamp((HAG_BASE[pe]??.4)+(1-f)*.45+(p.hagBonus||0),.1,.97);p.hagN=(p.hagN||0)+1;
+  if(rnd()<pr){income(sum);p.price-=sum;p.it.cost-=sum;p.disc=(p.disc||0)+sum;p.haggled=true;p.found={...p.found,n:p.found.n+' (скидка получена)'};
+   L.push(pickArr(['— Ладно, не знал. Сейчас переведу '+rub(sum)+'.','— Хорошо, виноват. Возвращаю '+rub(sum)+'.','— Договорились, перевожу '+rub(sum)+' на карту.']),'Деньги пришли на карту. Можно забирать вещь.');
+   p.note=`Продавец вернул ${rub(sum)}. Можно забирать вещь.`;toast('🤝 Продавец вернул '+rub(sum));vib([40,40,40])}
+  else{if(p.hagN>=2){p.haggled=true;L.push('— Всё, больше не торгуюсь. Хотите, забирайте, нет, отказывайтесь. (бросил трубку)');ui.call.stage='end';beepSeq([[350,350],[350,350]])}
+   else L.push(pickArr(['— Нет, вещь была в порядке. Это вы её так довели.','— Не соглашусь. Я о дефекте не знал.','— Слишком много просите. Скиньте сумму.']))}
+  save();render();const l=document.querySelector('.callscr .calllog');if(l)l.scrollTop=l.scrollHeight}});
+const _pvzModalH=pvzModal;
+pvzModal=function(){const p=pvzGet(ui.pvzId),h=_pvzModalH();if(!p||!h)return h;
+ const can=hagCan(p)||(p.found&&!p.found.ship&&(p.hagLog||[]).length);if(!can)return h;
+ const btn=`<button class="btn soft full" style="margin-top:10px" data-a="pvzhag" data-id="${p.id}">📞 ${p.haggled?'Позвонить продавцу ещё раз':'Позвонить продавцу и торговаться'}</button>`;
+ const k='<div class="grid2" style="margin-top:10px"><button class="btn go" data-a="pvztake"';return h.includes(k)?h.replace(k,btn+k.replace('margin-top:10px','margin-top:8px')):h};
+
+
+/* ================= мошенники среди покупателей ================= */
+const _newBuyer=newBuyer;
+newBuyer=function(it,far){const n0=S.convs.length;_newBuyer(it,far);const c=S.convs[S.convs.length-1];if(!c||S.convs.length===n0||c.role!=='buy'||rnd()>.14)return;
+ c.person.scam=rnd()<.5?'code':'link';c.person.name=c.person.name;c.scamStage=0;const P=it.listed?it.listed.price:c.offer;c.offer=P;
+ if(c.msgs[0])c.msgs[0].text=pick([`Здравствуйте! Беру ${it.name} за ${rub(P)}, торговаться не буду. Я сейчас не в городе, оплачу сразу онлайн. Подойдёт?`,`Добрый день! ${it.name} ещё продаёте? Готов${c.person.female?'а':''} купить за ${rub(P)}, оплачу прямо сейчас переводом.`])};
+const _respondBuyer=respondBuyer;
+respondBuyer=function(c,text){if(!(c.person&&c.person.scam))return _respondBuyer(c,text);
+ const s=norm(text),k=c.person.scam;
+ if(c.scamStage===0){if(/(^|\s)(нет|не продам|не хочу|продан|не актуально)/.test(s)){c._left=true;return['Понятно, жаль.']}
+  c.scamStage=1;c.scamTry=0;
+  return k==='code'?['Отлично, беру! Оплатил через «Безопасную доставку», вам должно прийти СМС с кодом.','Скиньте мне код из СМС, чтобы я подтвердил, что вы получили деньги. Сразу после этого они поступят вам на карту.']
+   :['Отлично, беру! Оплатил заказ через безопасную сделку.',`Деньги придут после подтверждения. Перейдите по ссылке https://secure-dostavka-pay.ru/get/${ri(10000,99999)} и введите данные карты (номер, срок, CVV).`]}
+ const refuse=/(не (дам|скину|скину|буду|отправлю|пойду|перейду|переходить|вводить|стану|присылать)|мошенни|развод|обман|не надо|подозр|(^|\s)нет(\s|$|[.!,])|лично|при встрече|налич|на месте)/.test(s);
+ if(refuse){c._left=true;S.stats.spotted=(S.stats.spotted||0)+1;toast('🛡️ Вы распознали мошенника и ничего не потеряли');log('Распознали мошенника-покупателя');return[pick(['Ну и не надо. Все вопросы закрыты.','Ладно, тогда не договорились.'])]}
+ if(/(\d{4,6}|перешёл|перешел|перешла|ввёл|ввел|ввела|готово|сделал|сделала|отправил|скинул|кинул|держите|вот)/.test(s)){
+  const have=S.bank.card+S.money,loss=roundP(Math.min(have,40000,Math.max(2500,S.bank.card*.55)));c._left=true;
+  if(loss>0){spend(loss,'Списание: подозрительный перевод');S.stats.scams=(S.stats.scams||0)+1;S.stats.profit-=loss;sms('bank',`Списание ${rub(loss)}: перевод на неизвестный счёт. Если это были не вы, срочно звоните в банк.`);log('Вас обманул мошенник-покупатель: списано '+rub(loss))}
+  return['Спасибо! (покупатель отключился)']}
+ c.scamTry=(c.scamTry||0)+1;if(c.scamTry>=3){c._left=true;return['Раз вы не хотите подтверждать, сделка отменяется.']}
+ return[pick(['Скорее, платёж действует всего 10 минут, потом отменится.','Ну что, получилось? Мне нужно подтверждение, чтобы деньги дошли.','Без подтверждения деньги вернутся мне. Пожалуйста, быстрее.'])]};
+const _chatHTMLsc=chatHTML;
+chatHTML=function(c){const h=_chatHTMLsc(c);if(!(c.role==='buy'&&c.person.scam&&c.scamStage===1&&!c.closed&&!c.blocked))return h;
+ const opts=c.person.scam==='code'?['Вот код: 4817','Не буду отправлять код','Это мошенничество, не дам код']:['Перешёл по ссылке, ввёл данные','Не буду вводить данные карты','Давайте лучше при встрече, наличными'];
+ const row=`<div class="chips wrap" style="padding:6px 8px 0">${opts.map(x=>`<button class="chip" data-a="quick" data-v="${x}">${x}</button>`).join('')}</div>`;
+ const k='<div class="compose">';const i=h.lastIndexOf(k);return i<0?h:h.slice(0,i)+row+h.slice(i)};
 
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='msg'){e.preventDefault();sendMsg()}else if(e.target.id==='offin'){e.preventDefault();const b=document.querySelector('[data-a=offer]');if(b)b.click()}else if(e.target.id==='callin'){e.preventDefault();A.docall({v:''})}else if(e.target.id==='q')e.target.blur()});
 /* перетаскивание карты */
@@ -3356,7 +3609,10 @@ function getLayout(){const dk=getDock(),keys=appList().map(x=>x.k).filter(k=>!dk
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('[data-ic]'))e.preventDefault()},true)})();
 Object.assign(A,{editdone(){ui.edit=false;render()}});
 /* ================= настройки: обложка, сохранение, сброс ================= */
-ICONS.gear='M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1';
+ICONS.gear='M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z';
+ICONS.shelf='M3 21V8.5L12 3l9 5.5V21M7 21v-9h10v9M7 15h10M7 18h10';
+ICONS.pvzpin='M12 22s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 15.8 12 22 12 22zM12 7.5a3 3 0 1 0 0 6a3 3 0 0 0 0-6z';
+ICONS.mail='M3 6h18v12H3zM3 7l9 7 9-7';
 const COVER_KEY='flipbuy-cover',COVER_RE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const getCover=()=>{try{const c=localStorage.getItem(COVER_KEY);return c&&COVER_RE.test(c)?c:null}catch(e){return null}};
 function paintLock(){const l=$('#lock'),c=getCover();if(l)l.style.background=c?`linear-gradient(#0006,#0009),url(${c}) center/cover`:''}
@@ -3801,11 +4057,11 @@ function prng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Mat
 const SKINS=['#f6d5bd','#efc3a0','#e4b08a','#cf9468','#a66f48'],HAIRS=['#2b1d14','#4a3022','#7a4b2a','#b57a3c','#d9b26a','#bdbdbd','#1b1b1b','#8a3b24'];
 const FEM_NAMES=/[ая]$/,MALE_EXC=/^(Никита|Илья|Данила|Лёва|Кузьма|Фома|Саша|Женя)$/;
 function faceSVG(p,o={}){
- p=p||{};const seed=hsh((p.id!=null?p.id:'')+'|'+(p.name||'?')+'|'+(p.hue||0)+(o.seed||'')),R=prng(seed),pk=a=>a[Math.floor(R()*a.length)];
- const fem=o.female!=null?o.female:p.female!=null?p.female:(FEM_NAMES.test(p.name||'')&&!MALE_EXC.test(p.name||''));
- const skin=pk(SKINS),sh='#0000001f',hair=pk(HAIRS),hue=p.hue!=null?p.hue:Math.floor(R()*360),cloth=o.cloth||`hsl(${(hue+120)%360} 38% ${fem?58:42}%)`;
- const style=Math.floor(R()*4),eye=pk(['#2b2118','#3b5a7a','#4d6b3a','#5a3a22']),mouth=Math.floor(R()*3),glasses=o.glasses!=null?o.glasses:R()<.22;
- const beard=!fem&&o.beard!==false&&R()<.35?Math.floor(R()*3):-1,old=o.old;let back='',front='',top='';
+ p=p||{};const C=p.ch||{};const seed=hsh((p.id!=null?p.id:'')+'|'+(p.name||'?')+'|'+(p.hue||0)+(o.seed||'')),R=prng(seed),pk=a=>a[Math.floor(R()*a.length)];
+ const fem=C.female!=null?!!C.female:o.female!=null?o.female:p.female!=null?p.female:(FEM_NAMES.test(p.name||'')&&!MALE_EXC.test(p.name||''));
+ const _sk=pk(SKINS),_hr=pk(HAIRS),skin=C.skin||_sk,sh='#0000001f',hair=C.hair||_hr,hue=p.hue!=null?p.hue:Math.floor(R()*360),cloth=o.cloth||C.cloth||`hsl(${(hue+120)%360} 38% ${fem?58:42}%)`;
+ const _st=Math.floor(R()*4),_ey=pk(['#2b2118','#3b5a7a','#4d6b3a','#5a3a22']),_mo=Math.floor(R()*3),_gl=R()<.22,style=C.style!=null?C.style:_st,eye=p.ch?'#2b2118':_ey,mouth=C.mouth!=null?C.mouth:_mo,glasses=C.glasses!=null?!!C.glasses:o.glasses!=null?o.glasses:_gl;
+ const _bd=!fem&&o.beard!==false&&R()<.35?Math.floor(R()*3):-1,beard=C.beard!=null?(fem?-1:C.beard):_bd,old=o.old;let back='',front='',top='';
  const hc=old?'#c9c9c9':hair;
  if(fem){
   if(style===0)back=`<path d="M14 30Q11 58 20 60L44 60Q53 58 50 30Q46 7 32 7Q18 7 14 30Z" fill="${hc}"/>`;
@@ -3851,6 +4107,148 @@ const _rp=rivPane;rivPane=function(){let h=_rp();for(const r of RIVALS)if(RIV_P[
 const _mm=meetModal;meetModal=function(){let h=_mm();const m=ui.meet,c=m&&conv(m.cid);if(!c||!c.person)return h;return h.replace(/<h2>(Встреча:|Продавец не вышел|Покупатель не пришёл)/,`<div class="meetface">${avatar(c.person,'xl')}</div><h2>$1`)};
 /* карточка объявления: мини-лицо продавца */
 const _ac=adCard;adCard=function(L){let h=_ac(L);return h.replace('</article>',`<div class="adwho">${avatar(L.seller,'xs')}<span>${esc(L.seller.name)}</span><em>★ ${String(sellerStat(L.seller).r||'—').replace('.',',')}</em></div></article>`)};
+
+
+/* ===== барахолка: интерфейс как в каталоге DNS ===== */
+adCard=function(L){const bl=isBlk(L.seller.id),st=sellerStat(L.seller),specs=(L.attrs||[]).slice(0,4).map(a=>a[1]).join(', ');
+ return`<article class="dn ${bl?'off':''}" data-a="openl" data-id="${L.id}">
+ <div class="dnph">${pic(L)}${L.seller.p==='urgent'?'<span class="dntag hot">Срочно</span>':S.t-L.posted<180?'<span class="dntag new">Новинка</span>':''}</div>
+ <div class="dnbody"><div class="dnhead"><div class="dntitle">${esc(L.title)}</div>${heart(L)}</div>
+ <div class="dnspec">[${esc(specs)}]</div>
+ <div class="dnmeta"><span class="dnrate">${starStr(Math.round(st.r||0))} <b>${st.r?String(st.r).replace('.',','):'—'}</b></span><span>${st.n?plural(st.n,'отзыв','отзыва','отзывов'):'нет отзывов'}</span></div>
+ <div class="dnwho">${avatar(L.seller,'xs')}<span>${esc(L.seller.name)} · ${L.city===S.city?esc(L.district)+', '+L.dist+' км':esc(cityN(L.city))}</span></div>
+ <div class="dnbuy"><div><div class="dnprice">${rub(L.ask)}</div><small>${adDate(L.posted)}</small></div><span class="dnbtn">Подробнее</span></div></div></article>`};
+feedItems=function(){const list=feedList(),shown=list.slice(0,ui.feedN);
+ return`<div class="dncount">Найдено: <b>${plural(list.length,'объявление','объявления','объявлений')}</b></div>
+ <div class="dnlist">${shown.map(adCard).join('')}</div>${list.length?'':`<div class="empty">${ic('search',34)}<p>Ничего не нашлось. Смените город или категорию.</p></div>`}
+ ${shown.length<list.length?'<div class="sentinel" id="sentinel">Загружаем ещё…</div>':list.length?'<div class="sentinel">Вы посмотрели всё</div>':''}`};
+feedHTML=function(){const label=cityLabel(),me=S.me||{};
+ return`<div class="dnhdr"><div class="dntop"><div class="dnlogo"><b>барахолка</b></div><div class="grow"></div>
+ <button class="dnicon" data-a="cityf">${ic('pin',16)} <span>${esc(label)}</span></button>
+ <button class="dnicon prof" data-a="tab" data-k="me" aria-label="${S.profile?'Профиль':'Создать профиль'}">${avatar({name:(S.profile&&S.profile.name)||me.first||'Я',hue:(S.profile&&S.profile.hue)||210,ch:(S.profile&&S.profile.ch)||me.ch},'xs')}<span>${S.profile?'Профиль':'Войти'}</span></button></div>
+ <div class="dnsearch"><label class="dnfield">${ic('search',18)}<input id="q" type="search" placeholder="Поиск по объявлениям" value="${esc(ui.q)}" autocomplete="off"></label><span class="dnfind">Найти</span></div></div>
+ <div class="dnsec">Каталог</div>
+ <div class="dncats">${[['all','Все товары','all'],['phone','Смартфоны','mob'],['pc','Компьютеры','pc'],['audio','Наушники','audio'],['ps','PlayStation','ps'],['tv','Телевизоры','tv']].map(([k,n,i])=>`<button class="${ui.cat===k?'on':''}" data-a="cat" data-k="${k}"><i>${ic(i,26)}</i><span>${n}</span></button>`).join('')}</div>
+ <div class="dnfilters"><div class="dnflab">Сортировка</div><div class="chips">${[['new','Новинки'],['cheap','Сначала дешёвые'],['rich','Сначала дорогие'],['fav','♥ Избранное']].map(([k,n])=>`<button class="chip ${ui.sort===k?'on':''}" data-a="sort" data-k="${k}">${n}</button>`).join('')}</div>
+ <div class="dnflab">Цена</div><div class="chips">${PRICEF.map(([k,n])=>`<button class="chip ${(ui.pf||'all')===k?'on':''}" data-a="pf" data-k="${k}">${n}</button>`).join('')}</div></div>
+ <div id="feedlist">${feedItems()}</div>`};
+
+
+/* ===== жильё: квартиры и отели ===== */
+const cityBig=k=>k==='msk'?1.55:k==='spb'?1.35:CITIES[k].major?1.1:.8;
+const aptPrice=k=>{const c=CITIES[k];return Math.round(1100000*cityBig(k)*Math.pow(c.k,3)*(.9+hsh('apt'+k)%25/100)/10000)*10000};
+const hotelPrice=k=>{const c=CITIES[k];return Math.round(1700*cityBig(k)*c.k*(.85+hsh('hot'+k)%30/100)/10)*10};
+const isFree=k=>!!(S.flats&&S.flats[k]&&!(S.rent&&S.rent[k]))||k===S.homeCity;
+const STARMULT=[0,.4,.7,1,1.8,3.2];
+const STARINFO={1:['Хостел','грубый персонал, шумно, риск кражи, отдых неполный'],2:['Эконом','равнодушный персонал, отдых чуть хуже, небольшой риск кражи'],3:['Стандарт','вежливый персонал, обычный отдых'],4:['Комфорт','приветливый персонал, хороший отдых, без краж'],5:['Люкс','вас встречают как VIP, лучший отдых, без краж']};
+const stayPrice=(k,st)=>Math.round(hotelPrice(k)*STARMULT[st]/10)*10;
+const visKey=(k,st)=>k+'|'+st;
+const visits=(k,st)=>(S.hotelVis&&S.hotelVis[visKey(k,st)])||0;
+const loyal=(k,st)=>{const v=visits(k,st);return v>=10?.15:v>=6?.1:v>=3?.05:0};
+const loyalTxt=(k,st)=>{const v=visits(k,st);return v>=10?'Вас знают лично: скидка 15%':v>=6?'Постоянный гость: скидка 10%':v>=3?'Вас узнают: скидка 5%':v>=1?'Вас запомнили. Ещё пара ночей до скидки':'Вы здесь впервые'};
+const payStay=(k,st)=>Math.round(stayPrice(k,st)*(1-loyal(k,st))/10)*10;
+const starStr2=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const lodgeTxt=()=>isFree(S.city)?(S.flats[S.city]?'в своей квартире бесплатно':'съёмная комната, бесплатно'):'отель от '+rub(stayPrice(S.city,1));
+function lodging(){
+ if(isFree(S.city))return true;
+ const st=ui.stars||3,cost=payStay(S.city,st),have=S.money+cardAvail();
+ if(have<cost){toast(`🏨 ${st}★ в ${cityN(S.city)} стоит ${rub(cost)}. Не хватает денег`);return false}
+ spend(cost,'Жильё: отель '+st+'★, '+cityN(S.city));S.hotelVis=S.hotelVis||{};S.hotelVis[visKey(S.city,st)]=visits(S.city,st)+1;S._stay=st;
+ log('Ночь в отеле '+st+'★, '+cityN(S.city)+': '+rub(cost));toast(`🏨 Отель ${st}★: −${rub(cost)}`);return true}
+function stayFx(){const st=S._stay;if(!st)return;S._stay=0;
+ const cap={1:75,2:90}[st];if(cap)S.energy=Math.min(S.energy,cap);
+ const theft={1:.28,2:.08}[st]||0;
+ if(theft&&rnd()<theft){const x=Math.min(2500,Math.round(Math.max(0,S.money)*(st===1?.06:.03)/10)*10);if(x>0){S.money-=x;toast(`😠 В ${st===1?'хостеле':'отеле'} пропали деньги: −${rub(x)}`)}}
+ else if(st>=4&&rnd()<.25)toast(st===5?'🥂 Администратор лично пожелал вам хорошего дня':'☕ Завтрак в отеле понравился');
+ else if(st===1&&rnd()<.5)toast('😒 Персонал хостела был груб, выспаться толком не вышло')}
+function hotelPick(){
+ if(isFree(S.city))return'';const k=S.city,cur=ui.stars||3;
+ return`<div class="hstars"><b>Отель: ${esc(cityN(k))}</b><div class="chips" style="margin-top:6px">${[1,2,3,4,5].map(n=>`<button class="chip ${cur===n?'on':''}" data-a="hstar" data-v="${n}">${n}★ · ${rub(payStay(k,n))}</button>`).join('')}</div>
+ <div class="hinfo"><b>${starStr2(cur)} ${STARINFO[cur][0]}.</b> ${STARINFO[cur][1]}.<br>${loyalTxt(k,cur)}</div></div>`}
+const mortOf=k=>(S.mort||[]).find(x=>x.city===k);
+const mortCalc=p=>{const total=Math.round(p*.8*1.15/10)*10;return{total,per:Math.ceil(total/24/10)*10,down:Math.round(p*.2/10)*10}};
+const rentInc=k=>Math.round(S.flats[k]*.0003/10)*10;
+const sellSum=k=>Math.round(S.flats[k]*.85/10000)*10000;
+function dailyHousing(){
+ for(const k of Object.keys(S.rent||{})){if(!S.flats[k]){delete S.rent[k];continue}const x=rentInc(k);income(x);log('Аренда квартиры, '+cityN(k)+': +'+rub(x))}
+ for(const m of (S.mort||[]).slice()){if(today()<m.next)continue;
+  if(S.money+cardAvail()>=m.per){spend(m.per,'Ипотека, '+cityN(m.city));m.left-=m.per;m.next+=7;m.miss=0;
+   if(m.left<=0){S.mort=S.mort.filter(x=>x!==m);toast('🏠 Ипотека за квартиру ('+cityN(m.city)+') выплачена');log('Ипотека выплачена: '+cityN(m.city))}}
+  else{m.miss=(m.miss||0)+1;m.next+=1;
+   if(m.miss>=3){delete S.flats[m.city];delete S.rent[m.city];S.mort=S.mort.filter(x=>x!==m);toast('🏦 Банк забрал квартиру ('+cityN(m.city)+') за долги по ипотеке');log('Банк забрал квартиру: '+cityN(m.city))}
+   else toast('⚠️ Нет денег на платёж по ипотеке '+rub(m.per)+'. Осталось попыток: '+(3-m.miss))}}}
+function housingModal(){
+ const k=S.city,own=!!S.flats[k],price=aptPrice(k),have=S.money+cardAvail(),mc=mortCalc(price),all=Object.keys(CITIES).sort((a,b)=>cityN(a).localeCompare(cityN(b),'ru')),mine=Object.keys(S.flats);
+ const row=c=>`<div class="hrow ${c===k?'cur':''}"><div class="grow"><b>${esc(cityN(c))}</b>${S.flats[c]?' <span class="tag green">ваша</span>':c===S.homeCity?' <span class="tag vio">съёмная комната</span>':''}</div><div class="hcol"><small>Квартира</small><b>${rub(aptPrice(c))}</b></div><div class="hcol"><small>Отель 3★</small><b>${isFree(c)?'0 ₽':rub(hotelPrice(c))}</b></div></div>`;
+ const flat=c=>{const m=mortOf(c),r=!!S.rent[c];return`<div class="card"><div class="row between"><b>${esc(cityN(c))}</b><span>${r?'<span class="tag green">сдаётся</span> ':''}${m?'<span class="tag red">ипотека</span>':''}</span></div>
+  <div class="mut small" style="margin:4px 0 8px">${r?`Доход ${rub(rentInc(c))} в день. Ночевать здесь бесплатно нельзя`:'Вы живёте здесь: ночёвка бесплатно'}${m?`<br>Долг по ипотеке ${rub(Math.max(0,m.left))}, платёж ${rub(m.per)} раз в неделю`:''}</div>
+  <div class="grid2"><button class="btn soft sm" data-a="rentflat" data-c="${c}">${r?'Перестать сдавать':'Сдать в аренду'}</button>${m?`<button class="btn soft sm" data-a="payoff" data-c="${c}" ${have>=m.left?'':'disabled'}>Погасить ипотеку</button>`:`<button class="btn line sm" data-a="sellflat" data-c="${c}">Продать · ${rub(sellSum(c))}</button>`}</div></div>`};
+ return sheet(`<h2>${ic('home',22)} Жильё</h2><p class="mut small">Вы сейчас: <b>${esc(cityN(k))}</b>. Ночь в своей квартире бесплатна. В других городах вы ночуете в отеле от 1★ до 5★, цены в городах разные.</p>
+ ${own?'':`<div class="card"><b>Квартира: ${esc(cityN(k))}</b><div class="mut small" style="margin:3px 0 8px">Цена ${rub(price)}. Отель здесь от ${rub(stayPrice(k,1))} (1★) до ${rub(stayPrice(k,5))} (5★)</div>
+ <div class="grid2"><button class="btn pri sm" data-a="buyflat" ${have>=price?'':'disabled'}>Купить</button><button class="btn soft sm" data-a="mortflat" ${have>=mc.down?'':'disabled'}>В ипотеку</button></div>
+ <div class="mut small" style="margin-top:8px">Ипотека: взнос ${rub(mc.down)}, потом ${rub(mc.per)} в неделю 24 недели (переплата 15%). Три пропущенных платежа: банк забирает квартиру.</div>${have>=mc.down?'':`<div class="note info" style="margin-top:8px">Не хватает даже на взнос: ${rub(mc.down-have)}.</div>`}</div>`}
+ ${mine.length?`<h3 style="margin:10px 0 6px">Мои квартиры</h3>${mine.map(flat).join('')}`:''}
+ <h3 style="margin:10px 0 6px">Цены по городам</h3><div class="hlist">${all.map(row).join('')}</div>${closeBtn()}`)}
+Object.assign(A,{
+ housem(){ui.modal='housing';render()},
+ hstar(d){ui.stars=+d.v;render()},
+ buyflat(){const k=S.city,p=aptPrice(k);if(S.flats[k])return;if(S.money+cardAvail()<p)return toast('Не хватает денег на квартиру');spend(p,'Жильё: квартира, '+cityN(k));S.flats[k]=p;log('Куплена квартира: '+cityN(k));toast('🏠 Квартира куплена: '+cityN(k));save();render()},
+ mortflat(){const k=S.city,p=aptPrice(k),mc=mortCalc(p);if(S.flats[k])return;if(S.money+cardAvail()<mc.down)return toast('Не хватает денег на взнос');spend(mc.down,'Жильё: взнос по ипотеке, '+cityN(k));S.flats[k]=p;S.mort.push({city:k,left:mc.total,per:mc.per,next:today()+7,miss:0});log('Квартира в ипотеку: '+cityN(k));toast('🏠 Квартира в ипотеку: '+cityN(k));save();render()},
+ sellflat(d){const k=d.c;if(!S.flats[k]||mortOf(k))return;const g=sellSum(k);income(g);delete S.flats[k];delete S.rent[k];log('Продана квартира: '+cityN(k));toast('Квартира продана: +'+rub(g));save();render()},
+ rentflat(d){const k=d.c;if(!S.flats[k])return;if(S.rent[k]){delete S.rent[k];toast('Вы снова живёте в квартире: '+cityN(k))}else{S.rent[k]=1;toast('Квартира сдаётся: +'+rub(rentInc(k))+' в день')}save();render()},
+ payoff(d){const k=d.c,m=mortOf(k);if(!m)return;if(S.money+cardAvail()<m.left)return toast('Не хватает денег');spend(m.left,'Ипотека: досрочное погашение, '+cityN(k));S.mort=S.mort.filter(x=>x!==m);toast('Ипотека погашена');save();render()}
+});
+/* страница объявления: подпись «в наличии» как в каталоге */
+const _ah=adHTML;adHTML=function(L){let h=_ah(L);return h.replace('<section><div class="price xl">',`<section><div class="dnstock"><span class="dnok">Есть в наличии</span><span>Код объявления: ${L.id}</span></div><div class="price xl">`)};
+
+
+
+/* ===== казино ===== */
+const CHIP=100,CAS_MIN=10,CAS_MAX=2000,REDS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+const SLOT_SYM=[['🍒',.30],['🍋',.25],['🔔',.20],['⭐',.12],['7️⃣',.08],['💎',.05]],SLOT_PAY={'🍒':5,'🍋':8,'🔔':15,'⭐':30,'7️⃣':60,'💎':100};
+const casSt=()=>{const c=S.cas;if(c.day!==today()){c.day=today();c.net=0}return c};
+const casU=()=>ui.cs||(ui.cs={game:'coin',bet:50,pick:'h',num:7,res:null});
+const spinSym=()=>{let r=rnd(),a=0;for(const[x,p]of SLOT_SYM){a+=p;if(r<a)return x}return SLOT_SYM[0][0]};
+function slotPay(r){const[a,b,c]=r;if(a===b&&b===c)return SLOT_PAY[a];
+ const cnt={};r.forEach(x=>cnt[x]=(cnt[x]||0)+1);const two=Object.keys(cnt).find(k=>cnt[k]===2);
+ if(two==='🍒')return 1.6;if(two)return .5;return 0}
+function casinoModal(){
+ const u=casU(),c=casSt(),ch=S.chips,lostT=-Math.min(0,c.net)*CHIP,maxB=Math.min(CAS_MAX,ch);
+ const g=[['coin','Орёл/решка'],['roul','Рулетка'],['slot','Слоты']];
+ const pickRow=u.game==='coin'?`<div class="chips wrap">${[['h','Орёл'],['t','Решка']].map(([k,n])=>`<button class="chip ${u.pick===k?'on':''}" data-a="caspick" data-v="${k}">${n}</button>`).join('')}</div><div class="mut small">Выигрыш ×1,96</div>`
+ :u.game==='roul'?`<div class="chips wrap">${[['red','Красное'],['black','Чёрное'],['even','Чётное'],['odd','Нечётное'],['num','Число']].map(([k,n])=>`<button class="chip ${u.pick===k?'on':''}" data-a="caspick" data-v="${k}">${n}</button>`).join('')}</div>${u.pick==='num'?`<div class="row" style="margin-top:8px"><span class="small mut">Число 0–36</span><input id="casnum" type="number" min="0" max="36" value="${u.num}" style="width:80px"></div><div class="mut small">Выигрыш ×36</div>`:'<div class="mut small">Выигрыш ×2. Ноль проигрывает всё, кроме ставки на число</div>'}`
+ :`<div class="mut small">Три одинаковых: 🍒×5 · 🍋×8 · 🔔×15 · ⭐×30 · 7️⃣×60 · 💎×100. Две 🍒 ×1,6. Любая другая пара ×0,5</div>`;
+ const r=u.res;
+ const resHTML=r?`<div class="casres ${r.win>0?'w':'l'}">${r.vis?`<div class="casvis">${r.vis}</div>`:''}<b>${r.win>0?'Выигрыш '+r.win+' фишек':'Проигрыш'}</b><small>${esc(r.txt)}</small></div>`:'';
+ return sheet(`<h2>${ic('dice',22)} Казино</h2><p class="mut small">Играть можно только на фишки. Фишка стоит ${rub(CHIP)}, обменять обратно можно по тому же курсу. Шансы честные, но казино всегда немного в плюсе.</p>
+ <div class="card row between"><div><b>Фишки: ${ch}</b><div class="mut small">на ${rub(ch*CHIP)}</div></div><div class="small mut" style="text-align:right">Сегодня: <b style="color:${c.net>=0?'#0fa968':'#e5384f'}">${c.net>=0?'+':'−'}${rub(Math.abs(c.net)*CHIP)}</b></div></div>
+ <div class="card"><b>Купить фишки</b><div class="chips wrap" style="margin-top:8px">${[10,50,100,500].map(n=>`<button class="chip" data-a="casbuy" data-v="${n}" ${S.money+cardAvail()>=n*CHIP?'':'disabled'}>${n} · ${rub(n*CHIP)}</button>`).join('')}</div>
+  <button class="btn soft sm full" data-a="cascash" ${ch>0?'':'disabled'}>Обменять все фишки на деньги${ch>0?' · '+rub(ch*CHIP):''}</button></div>
+ ${lostT>=5000?`<div class="note bad">Сегодня вы проиграли ${rub(lostT)}. Остановитесь: отыграться не получится, шансы всегда на стороне казино.</div>`:''}
+ <div class="chips" style="margin:6px 0">${g.map(([k,n])=>`<button class="chip ${u.game===k?'on':''}" data-a="casgame" data-v="${k}">${n}</button>`).join('')}</div>
+ <div class="card">${pickRow}
+  <div style="margin-top:10px"><b>Ставка: ${u.bet} фишек</b><div class="mut small">от ${CAS_MIN} до ${CAS_MAX}</div><div class="chips wrap" style="margin-top:6px">${[10,50,100,500,1000].map(n=>`<button class="chip ${u.bet===n?'on':''}" data-a="casbet" data-v="${n}">${n}</button>`).join('')}</div></div>
+  <button class="btn pri full" style="margin-top:8px" data-a="casplay" ${ch>=u.bet&&u.bet>=CAS_MIN?'':'disabled'}>${u.game==='slot'?'Крутить':u.game==='roul'?'Запустить рулетку':'Подбросить'}</button>
+  ${ch<u.bet?'<div class="note info" style="margin-top:8px">Не хватает фишек. Купите их выше.</div>':''}</div>
+ ${resHTML}${closeBtn()}`)}
+function casPlay(){
+ const u=casU(),c=casSt();if(S.chips<u.bet||u.bet<CAS_MIN||u.bet>CAS_MAX)return;S.chips-=u.bet;let win=0,txt='',vis='';
+ if(u.game==='coin'){const side=rnd()<.5?'h':'t';vis=side==='h'?'🦅':'🪙';txt='Выпало: '+(side==='h'?'орёл':'решка')+(rnd()<0?'':'');
+  if(side===u.pick&&rnd()<.98)win=Math.round(u.bet*1.96)}
+ else if(u.game==='roul'){const n=Math.floor(rnd()*37),red=REDS.includes(n),col=n===0?'зелёное':red?'красное':'чёрное';vis=String(n);txt='Выпало: '+n+', '+col;
+  const k=u.pick;if(k==='red'&&red||k==='black'&&n>0&&!red||k==='even'&&n>0&&n%2===0||k==='odd'&&n%2===1)win=u.bet*2;else if(k==='num'&&n===+u.num)win=u.bet*36}
+ else{const r=[spinSym(),spinSym(),spinSym()];vis=r.join(' ');const m=slotPay(r);win=Math.round(u.bet*m);txt=m>0?'Множитель ×'+String(m).replace('.',','):'Комбинации нет'}
+ S.chips+=win;c.net+=win-u.bet;if(win>u.bet)c.won+=win-u.bet;else c.lost+=u.bet-win;
+ u.res={win,txt,vis};if(win>=u.bet*20)toast('🎉 Крупный выигрыш: '+win+' фишек!');save();render()}
+Object.assign(A,{
+ casinom(){ui.modal='casino';render()},
+ casgame(d){const u=casU();u.game=d.v;u.pick=d.v==='coin'?'h':d.v==='roul'?'red':'';u.res=null;render()},
+ caspick(d){const u=casU();u.pick=d.v;render()},
+ casbet(d){const u=casU();u.bet=+d.v;render()},
+ casbuy(d){const n=+d.v,p=n*CHIP;if(S.money+cardAvail()<p)return toast('Не хватает денег');spend(p,'Казино: фишки');S.chips+=n;toast('Куплено фишек: '+n);save();render()},
+ cascash(){const n=S.chips;if(n<=0)return;S.chips=0;income(n*CHIP);toast('Фишки обменены: +'+rub(n*CHIP));save();render()},
+ casplay(){casPlay()}
+});
 
 /* ===== пункт выдачи ===== */
 const PVZ_CLERKS=[{name:'Алина',female:true,hue:25},{name:'Руслан',female:false,hue:200},{name:'Светлана',female:true,hue:320},{name:'Артём',female:false,hue:140},{name:'Диана',female:true,hue:260}];
@@ -3995,12 +4393,47 @@ Object.assign(window.__perekup,{bizHourly,bizDaily,shelfBlock,checkAch,ACH,EVENT
 render();
 showLock();paintLock();
 
+/* ===== Назад: свайп от левого края и системный жест ===== */
+(function(){
+ function goBack(){
+  if(typeof ui==='undefined'||ui.screen!=='game'){return false}
+  if(ui.meet||ui.trip||ui.anim||(typeof S!=='undefined'&&S&&S.ev))return false;
+  const ov=document.querySelector('.overlay[data-a="closem"]');
+  if(ov){A.closem?A.closem():(ui.modal=null,render());return true}
+  if(document.querySelector('.overlay'))return false;
+  if(ui.modal)return false;
+  if(ui.openConv){ui.openConv=null;render();return true}
+  if(ui.view){ui.view=null;render();return true}
+  if(ui.tab!=='home'){A.tab({k:'home'});return true}
+  if((ui.page||0)>0){goPage(0);return true}
+  return false}
+ let sx=null,sy=0,st=0,ind=null,full=false;
+ function blocked(el){for(;el&&el!==document.body;el=el.parentElement){if(el.id==='pager'||el.tagName==='CANVAS'||el.tagName==='INPUT'||el.tagName==='TEXTAREA'||(el.dataset&&el.dataset.noswipe!=null))return true;if(el.scrollWidth>el.clientWidth+4){const o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}}return false}
+ function mk(){if(!ind){ind=document.createElement('div');ind.style.cssText='position:fixed;left:0;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:0 50% 50% 0;background:rgba(20,20,30,.8);color:#fff;font:700 38px/60px sans-serif;text-align:center;z-index:99999;pointer-events:none;transform:translateX(-70px);transition:transform .12s;box-shadow:0 2px 14px rgba(0,0,0,.4)';ind.textContent='‹';document.body.appendChild(ind)}return ind}
+ const hide=()=>{if(ind)ind.style.transform='translateX(-70px)'};
+ addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length!==1){sx=null;return}full=t.clientX>40;if(full&&blocked(e.target)){sx=null;return}sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+ addEventListener('touchmove',e=>{if(sx==null)return;const t=e.touches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);if(dy>Math.abs(dx)*.9&&dy>14){sx=null;hide();return}},{passive:true});
+ addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);sx=null;hide();if(dx>(full?100:70)&&dy<dx*.7)goBack()},{passive:true});
+ addEventListener('touchcancel',()=>{sx=null;hide()},{passive:true});
+ /* мышь для проверки на ПК: тянуть от левого края окна */
+ let mx=null,my=0;
+ addEventListener('mousedown',e=>{mx=e.clientX<=40?e.clientX:null;my=e.clientY});
+ addEventListener('mouseup',e=>{if(mx==null)return;const dx=e.clientX-mx,dy=Math.abs(e.clientY-my);mx=null;if(dx>70&&dy<dx*.8)goBack()});
+ /* системный жест/кнопка «назад» не выходит из игры */
+ let armed=false;
+ function arm(){if(armed)return;armed=true;try{history.pushState({g:1},'')}catch(e){}}
+ try{history.replaceState({g:0},'')}catch(e){}
+ ['touchstart','pointerdown','mousedown','click'].forEach(n=>addEventListener(n,arm,{passive:true,capture:true}));
+ addEventListener('popstate',()=>{goBack();armed=false;try{history.pushState({g:1},'');armed=false}catch(e){}});
+ window.__goBack=goBack;
+})();
 })();
 /* масштаб рамки телефона под окно */
 (function(){const ph=document.getElementById('phone');if(!ph)return;
  function fit(){if(innerWidth<600||innerHeight<560){ph.style.zoom='';ph.style.height='';return}
   const z=Math.max(1,Math.min(1.7,(innerHeight-24)/880,(innerWidth-40)/430));ph.style.zoom=z.toFixed(3);ph.style.height=Math.min(880,Math.floor((innerHeight-24)/z))+'px'}
  fit();addEventListener('resize',fit)})();
+
 </script>
 </body>
 </html>
