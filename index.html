@@ -598,8 +598,10 @@ const plural=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12|
 /* ================= состояние ================= */
 let S=null;
 const ui={screen:'splash',tab:'home',view:null,q:'',sort:'new',fcity:'all',cat:'all',feedN:12,draft:'',openConv:null,modal:null,calM:null,calSel:null,busy:false,typing:null,reg:{},sig:null,sigDirty:false,quickAsk:false,confirmNew:false};
-const loadSave=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&(s.v===1||s.v===2)?s:null}catch(e){return null}};
-const save=()=>{if(S&&!S.over)syncEarn();if(S&&!S.over)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const readKey=k=>{try{const s=JSON.parse(localStorage.getItem(k));return s&&(s.v===1||s.v===2)&&s.stats&&Array.isArray(s.inv)?s:null}catch(e){return null}};
+const loadSave=()=>{const s=readKey(KEY)||readKey(KEY+'-bak');if(s&&!readKey(KEY))try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}return s};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const save=()=>{if(S&&!S.over)syncEarn();if(S&&!S.over)try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);if(!(S.t%360))localStorage.setItem(KEY+'-bak',j)}catch(e){}};
 
 /* ================= время ================= */
 const dateOf=t=>new Date(S.start+t*60000);
